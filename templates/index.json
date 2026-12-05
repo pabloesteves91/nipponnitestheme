@@ -15,7 +15,6 @@
         "ai_gen_block_ba62584_VNtnKR": {
           "type": "ai_gen_block_ba62584",
           "name": "Promo Banner",
-          "disabled": true,
           "settings": {
             "image": "shopify://shop_images/Plueschrad_im_roten_Nebel_6ceedd05-7ca0-4e0a-adc0-cfd15efc6496.png",
             "aspect_ratio": "21/9",
