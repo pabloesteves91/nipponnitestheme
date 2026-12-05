@@ -40,7 +40,8 @@
         "p3"
       ],
       "settings": {
-        "image": "shopify://shop_images/Plueschrad_im_roten_Nebel_6ceedd05-7ca0-4e0a-adc0-cfd15efc6496.png",
+        "image": "shopify://shop_images/NIKO_Klein.png",
+        "image_position": "right",
         "badge": "Bald verfügbar",
         "eyebrow": "Waitlist",
         "title_line1": "NIKO - Wheelhead Plush",
@@ -51,8 +52,7 @@
         "consent_text": "Ja, benachrichtigt mich per E-Mail, sobald NIKO verfügbar ist. Abmelden jederzeit möglich.",
         "note": "",
         "success_title": "Du bist auf der Liste!",
-        "success_text": "Wir melden uns per E-Mail, sobald NIKO gelanded ist.",
-        "image_position": "right"
+        "success_text": "Wir melden uns per E-Mail, sobald NIKO gelanded ist."
       }
     }
   },
