@@ -51,7 +51,8 @@
         "consent_text": "Ja, benachrichtigt mich per E-Mail, sobald das Plüschrad verfügbar ist. Abmelden jederzeit möglich.",
         "note": "",
         "success_title": "Du bist auf der Liste!",
-        "success_text": "Wir melden uns per E-Mail, sobald das Plüschrad da ist."
+        "success_text": "Wir melden uns per E-Mail, sobald das Plüschrad da ist.",
+        "image_position": "right"
       }
     }
   },

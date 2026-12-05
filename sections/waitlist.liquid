@@ -40,7 +40,7 @@
   <div class="nn-wl__wrap">
     <div class="nn-wl__media">
       {%- if section.settings.image != blank -%}
-        <img src="{{ section.settings.image | image_url: width: 1400 }}" alt="{{ section.settings.image.alt | default: section.settings.title_line1 | escape }}" width="{{ section.settings.image.width }}" height="{{ section.settings.image.height }}" fetchpriority="high">
+        <img style="object-position: {{ section.settings.image_position | default: 'center' }} center;" src="{{ section.settings.image | image_url: width: 1400 }}" alt="{{ section.settings.image.alt | default: section.settings.title_line1 | escape }}" width="{{ section.settings.image.width }}" height="{{ section.settings.image.height }}" fetchpriority="high">
       {%- else -%}
         {{ 'image' | placeholder_svg_tag }}
       {%- endif -%}
@@ -110,6 +110,11 @@
   "max_blocks": 5,
   "settings": [
     { "type": "image_picker", "id": "image", "label": "Bild" },
+    { "type": "select", "id": "image_position", "label": "Bildausschnitt", "options": [
+      { "value": "left", "label": "Links" },
+      { "value": "center", "label": "Mitte" },
+      { "value": "right", "label": "Rechts" }
+    ], "default": "center", "info": "Welcher Teil des Bildes sichtbar bleibt, wenn es zugeschnitten wird." },
     { "type": "text", "id": "badge", "label": "Badge auf dem Bild", "default": "Bald verfügbar" },
     { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Waitlist" },
     { "type": "text", "id": "title_line1", "label": "Titel (H1) Zeile 1", "default": "Bald" },
