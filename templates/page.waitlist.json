@@ -1,0 +1,61 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "waitlist",
+      "blocks": {
+        "p1": {
+          "type": "point",
+          "settings": {
+            "icon": "notifications_active",
+            "text": "Als Erste:r erfahren, wann das Plüschrad verfügbar ist"
+          }
+        },
+        "p2": {
+          "type": "point",
+          "settings": {
+            "icon": "mail",
+            "text": "Nur Infos zum Plüschrad, kein Spam"
+          }
+        },
+        "p3": {
+          "type": "point",
+          "settings": {
+            "icon": "logout",
+            "text": "Abmelden jederzeit mit einem Klick"
+          }
+        }
+      },
+      "block_order": [
+        "p1",
+        "p2",
+        "p3"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/Plueschrad_im_roten_Nebel_6ceedd05-7ca0-4e0a-adc0-cfd15efc6496.png",
+        "badge": "Bald verfügbar",
+        "eyebrow": "Waitlist",
+        "title_line1": "Das Plüschrad",
+        "title_outline": "kommt",
+        "text": "<p>Eine JDM-Felge als Plüsch, im Nippon-Nites-Look. Fürs Auto, fürs Zimmer oder als Geschenk für deine Crew.</p><p>Trag dich ein und wir sagen dir als Erstes Bescheid, sobald es verfügbar ist.</p>",
+        "tag": "waitlist-plueschrad",
+        "button_label": "Auf die Waitlist",
+        "consent_text": "Ja, benachrichtigt mich per E-Mail, sobald das Plüschrad verfügbar ist. Abmelden jederzeit möglich.",
+        "note": "",
+        "success_title": "Du bist auf der Liste!",
+        "success_text": "Wir melden uns per E-Mail, sobald das Plüschrad da ist."
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

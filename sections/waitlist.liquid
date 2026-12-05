@@ -1,0 +1,134 @@
+<style>
+  .nn-wl{background:#131313;padding:24px 16px 64px;}
+  .nn-wl__wrap{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1fr;gap:28px;align-items:center;}
+  .nn-wl__media{position:relative;background:#1b1b1b;aspect-ratio:4/3;overflow:hidden;}
+  .nn-wl__media img{width:100%;height:100%;object-fit:cover;display:block;}
+  .nn-wl__badge{position:absolute;top:12px;left:12px;background:#F05241;color:#fff;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:11px;letter-spacing:.2em;text-transform:uppercase;padding:6px 12px;}
+  .nn-wl__eyebrow{font-family:'Space Grotesk',sans-serif;color:#ffb4a9;font-weight:700;font-size:12px;letter-spacing:.3em;text-transform:uppercase;margin:0 0 12px;}
+  .nn-wl__title{font-family:'Space Grotesk',sans-serif;font-weight:900;text-transform:uppercase;line-height:.92;letter-spacing:-.03em;font-size:44px;margin:0 0 16px;color:#fff;}
+  .nn-wl__title span{color:transparent;-webkit-text-stroke:2px #ffb4a9;}
+  .nn-wl__text{font-family:'Inter',sans-serif;color:rgba(255,255,255,.72);font-size:16px;line-height:1.65;margin:0 0 20px;max-width:540px;}
+  .nn-wl__text p{margin:0 0 10px;}
+  .nn-wl__list{list-style:none;margin:0 0 24px;padding:0;display:grid;gap:10px;}
+  .nn-wl__list li{display:flex;gap:10px;align-items:flex-start;font-family:'Inter',sans-serif;font-size:15px;color:rgba(255,255,255,.85);}
+  .nn-wl__list .material-symbols-outlined{color:#ffb4a9;font-size:20px;flex-shrink:0;}
+  .nn-wl__form{display:grid;gap:12px;max-width:520px;}
+  .nn-wl__row{display:grid;grid-template-columns:1fr;gap:12px;}
+  .nn-wl__label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
+  .nn-wl__input{width:100%;background:transparent;border:1px solid #5a403d;color:#fff;font-family:'Space Grotesk',sans-serif;font-size:14px;letter-spacing:.08em;padding:16px 18px;border-radius:0;}
+  .nn-wl__input::placeholder{color:rgba(255,255,255,.3);text-transform:uppercase;}
+  .nn-wl__input:focus{outline:none;border-color:#ffb4a9;}
+  .nn-wl__consent{display:flex;gap:10px;align-items:flex-start;font-family:'Inter',sans-serif;font-size:13px;line-height:1.5;color:rgba(255,255,255,.55);}
+  .nn-wl__consent input{margin-top:3px;accent-color:#fb5a48;width:16px;height:16px;flex-shrink:0;}
+  .nn-wl__consent a{color:#ffb4a9;}
+  .nn-wl__btn{background:linear-gradient(to right,#ffb4a9,#fb5a48);color:#410000;border:0;font-family:'Space Grotesk',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.12em;font-size:16px;padding:18px 28px;cursor:pointer;transition:transform .2s;}
+  .nn-wl__btn:hover{transform:scale(1.02);}
+  .nn-wl__msg{font-family:'Inter',sans-serif;font-size:15px;line-height:1.55;padding:16px 18px;border-left:3px solid #ffb4a9;background:#1b1b1b;color:#fff;max-width:520px;}
+  .nn-wl__msg--error{border-left-color:#F05241;}
+  .nn-wl__msg strong{display:block;font-family:'Space Grotesk',sans-serif;text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px;color:#ffb4a9;}
+  .nn-wl__note{font-family:'Inter',sans-serif;font-size:12px;color:rgba(255,255,255,.4);margin:4px 0 0;}
+  @media (min-width:768px){
+    .nn-wl{padding:64px 32px 96px;}
+    .nn-wl__wrap{grid-template-columns:1fr 1fr;gap:64px;}
+    .nn-wl__media{aspect-ratio:4/5;}
+    .nn-wl__title{font-size:80px;}
+    .nn-wl__row{grid-template-columns:1fr 1.4fr;}
+  }
+  @media (prefers-reduced-motion:reduce){.nn-wl__btn{transition:none;}.nn-wl__btn:hover{transform:none;}}
+</style>
+<section class="nn-wl" id="waitlist">
+  <div class="nn-wl__wrap">
+    <div class="nn-wl__media">
+      {%- if section.settings.image != blank -%}
+        <img src="{{ section.settings.image | image_url: width: 1400 }}" alt="{{ section.settings.image.alt | default: section.settings.title_line1 | escape }}" width="{{ section.settings.image.width }}" height="{{ section.settings.image.height }}" fetchpriority="high">
+      {%- else -%}
+        {{ 'image' | placeholder_svg_tag }}
+      {%- endif -%}
+      {%- if section.settings.badge != blank -%}<span class="nn-wl__badge">{{ section.settings.badge }}</span>{%- endif -%}
+    </div>
+
+    <div>
+      {%- if section.settings.eyebrow != blank -%}<p class="nn-wl__eyebrow">{{ section.settings.eyebrow }}</p>{%- endif -%}
+      <h1 class="nn-wl__title">{{ section.settings.title_line1 }}{% if section.settings.title_outline != blank %}<br><span>{{ section.settings.title_outline }}</span>{% endif %}</h1>
+      {%- if section.settings.text != blank -%}<div class="nn-wl__text">{{ section.settings.text }}</div>{%- endif -%}
+
+      {%- if section.blocks.size > 0 -%}
+        <ul class="nn-wl__list">
+          {%- for block in section.blocks -%}
+            <li {{ block.shopify_attributes }}><span class="material-symbols-outlined" aria-hidden="true">{{ block.settings.icon | default: 'check' }}</span><span>{{ block.settings.text }}</span></li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+
+      {%- form 'customer', id: 'waitlist-form', class: 'nn-wl__form' -%}
+        {%- assign _wl_already = false -%}
+        {%- if form.errors -%}
+          {%- for field in form.errors -%}{%- if field == 'email' -%}{%- assign _wl_msg = form.errors.messages[field] | downcase -%}{%- if _wl_msg contains 'taken' or _wl_msg contains 'vergeben' -%}{%- assign _wl_already = true -%}{%- endif -%}{%- endif -%}{%- endfor -%}
+        {%- endif -%}
+
+        {%- if form.posted_successfully? or _wl_already -%}
+          <div class="nn-wl__msg" role="status">
+            <strong>{{ section.settings.success_title }}</strong>
+            {{ section.settings.success_text }}
+          </div>
+        {%- else -%}
+          {%- if form.errors -%}
+            <div class="nn-wl__msg nn-wl__msg--error" role="alert">
+              <strong>Das hat nicht geklappt</strong>
+              Bitte prüfe deine E-Mail-Adresse und versuche es nochmal.
+            </div>
+          {%- endif -%}
+          <input type="hidden" name="contact[tags]" value="{{ section.settings.tag | default: 'waitlist' | escape }}">
+          <div class="nn-wl__row">
+            <label class="nn-wl__label" for="wl-first-name">Vorname</label>
+            <input class="nn-wl__input" id="wl-first-name" type="text" name="contact[first_name]" placeholder="Vorname" autocomplete="given-name" required>
+            <label class="nn-wl__label" for="wl-email">E-Mail</label>
+            <input class="nn-wl__input" id="wl-email" type="email" name="contact[email]" placeholder="E-Mail" autocomplete="email" autocapitalize="off" spellcheck="false" required>
+          </div>
+          <label class="nn-wl__consent" for="wl-consent">
+            <input type="checkbox" id="wl-consent" required>
+            <span>{{ section.settings.consent_text }} <a href="/policies/privacy-policy">Datenschutz</a></span>
+          </label>
+          <button type="submit" class="nn-wl__btn">{{ section.settings.button_label }}</button>
+          {%- if section.settings.note != blank -%}<p class="nn-wl__note">{{ section.settings.note }}</p>{%- endif -%}
+        {%- endif -%}
+      {%- endform -%}
+    </div>
+  </div>
+</section>
+
+<script>
+  /* Nach dem Absenden zur Bestätigung scrollen (Shopify lädt die Seite neu) */
+  if (/[?&]customer_posted=true/.test(location.search) || document.querySelector('#waitlist-form .nn-wl__msg')) {
+    var wl = document.getElementById('waitlist-form'); if (wl) wl.scrollIntoView({ block: 'center' });
+  }
+</script>
+
+{% schema %}
+{
+  "name": "Waitlist",
+  "max_blocks": 5,
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Bild" },
+    { "type": "text", "id": "badge", "label": "Badge auf dem Bild", "default": "Bald verfügbar" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Waitlist" },
+    { "type": "text", "id": "title_line1", "label": "Titel (H1) Zeile 1", "default": "Bald" },
+    { "type": "text", "id": "title_outline", "label": "Titel Zeile 2 (Outline)", "default": "verfügbar" },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Trag dich ein und erfahre als Erste:r, wenn es losgeht.</p>" },
+    { "type": "header", "content": "Formular" },
+    { "type": "text", "id": "tag", "label": "Kunden-Tag", "default": "waitlist", "info": "Alle Anmeldungen bekommen diesen Tag. In Shopify unter Kunden danach filtern. Nur Kleinbuchstaben und Bindestriche." },
+    { "type": "text", "id": "button_label", "label": "Button-Text", "default": "Auf die Waitlist" },
+    { "type": "text", "id": "consent_text", "label": "Einwilligungstext", "default": "Ja, benachrichtigt mich per E-Mail, sobald es verfügbar ist. Abmelden jederzeit möglich." },
+    { "type": "text", "id": "note", "label": "Hinweis unter dem Button" },
+    { "type": "text", "id": "success_title", "label": "Erfolg: Titel", "default": "Du bist auf der Liste!" },
+    { "type": "text", "id": "success_text", "label": "Erfolg: Text", "default": "Wir melden uns per E-Mail, sobald es soweit ist." }
+  ],
+  "blocks": [
+    { "type": "point", "name": "Vorteil", "settings": [
+      { "type": "text", "id": "icon", "label": "Material Icon Name", "default": "check" },
+      { "type": "text", "id": "text", "label": "Text", "default": "Vorteil" }
+    ] }
+  ],
+  "presets": [{ "name": "Waitlist" }]
+}
+{% endschema %}

@@ -21,7 +21,10 @@
             "aspect_ratio": "21/9",
             "desktop_width_percent": 100,
             "border_radius": 0,
-            "placeholder_bg_color": "#1b1b1b"
+            "placeholder_bg_color": "#1b1b1b",
+            "clickable": true,
+            "link": "/pages/waitlist",
+            "link_label": "Auf die Waitlist fürs Plüschrad"
           },
           "blocks": {}
         }
