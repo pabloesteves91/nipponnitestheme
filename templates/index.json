@@ -17,7 +17,7 @@
           "name": "Promo Banner",
           "disabled": true,
           "settings": {
-            "image": "shopify://shop_images/Unbenannt-1_cd0b41c7-af7e-4a12-8bdf-29d466e7a30e.png",
+            "image": "shopify://shop_images/Plueschrad_im_roten_Nebel_6ceedd05-7ca0-4e0a-adc0-cfd15efc6496.png",
             "aspect_ratio": "21/9",
             "desktop_width_percent": 100,
             "border_radius": 0,
@@ -123,15 +123,6 @@
         "products_to_show": 8
       }
     },
-    "passion": {
-      "type": "passion-banner",
-      "settings": {
-        "bg_text": "PASSION",
-        "headline_line1": "PASSION IS NOT",
-        "headline_line2": "A CRIME.",
-        "subline": "Street Heritage // 2024"
-      }
-    },
     "brand_intro": {
       "type": "brand-intro",
       "settings": {
@@ -139,6 +130,15 @@
         "title_line1": "JDM Merch & Streetwear",
         "title_outline": "aus Winterthur",
         "text": "<p>Nippon Nites ist eine JDM-Streetwear-Marke aus Winterthur, 2024 gegründet von Fabio Berta. Wir machen Hoodies, T-Shirts und Accessoires für alle, die die japanische Autokultur leben. Jedes Design wird von Hand gezeichnet, ohne KI.</p><p>Mit unserem <a href=\"/collections/custom\" title=\"Custom Merch\">Custom-Service</a> wird dein eigenes Auto zum Motiv auf Hoodie oder T-Shirt. Alle Teile werden nach deiner Bestellung für dich produziert und in 10–20 Werktagen geliefert, weltweit. Bezahlen kannst du mit TWINT, PayPal oder Karte.</p>"
+      }
+    },
+    "passion": {
+      "type": "passion-banner",
+      "settings": {
+        "bg_text": "PASSION",
+        "headline_line1": "PASSION IS NOT",
+        "headline_line2": "A CRIME.",
+        "subline": "Street Heritage // 2024"
       }
     }
   },
