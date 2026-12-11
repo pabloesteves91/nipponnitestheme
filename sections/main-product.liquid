@@ -270,8 +270,13 @@
       {% endform %}
 
       <div>
+        {% if product.gift_card? %}
+          {% assign voucher_delivery_default = "products.product.gift_card_email" | t %}
+          <p class="nn-pdp__ship"><span class="material-symbols-outlined" aria-hidden="true">mail</span>{{ section.settings.gift_card_delivery_text | default: voucher_delivery_default | escape }}</p>
+        {% else %}
         <p class="nn-pdp__ship"><span class="material-symbols-outlined">local_shipping</span>Wird für dich produziert · Lieferung in 10–20 Werktagen</p>
         <p class="nn-pdp__ship"><span class="material-symbols-outlined">undo</span>14 Tage Rückgaberecht</p>
+        {% endif %}
         <p class="nn-pdp__ship"><span class="material-symbols-outlined">lock</span>Sichere Bezahlung mit TWINT, PayPal oder Karte</p>
       </div>
 
@@ -283,6 +288,7 @@
         <svg width="38" height="24" viewBox="0 0 38 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="border:1px solid rgba(255,255,255,0.12); border-radius:3px;"><rect width="38" height="24" rx="3" fill="#002C8A"/><text x="19" y="16" font-family="Arial,sans-serif" font-size="8" font-weight="bold" fill="white" text-anchor="middle">PayPal</text></svg>
       </div>
 
+      {% unless product.gift_card? %}
       <div class="border-t border-white/10 pt-6 space-y-4">
         <details class="group cursor-pointer">
           <summary class="flex justify-between items-center py-2 list-none">
@@ -304,6 +310,7 @@
         </details>
         {% endif %}
       </div>
+      {% endunless %}
     </div>
   </div>
 
@@ -337,6 +344,7 @@
 </script>
 {% endif %}
 
+{% unless product.gift_card? %}
 <!-- Grössentabelle -->
 <div id="size-guide-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
   <div class="absolute inset-0 bg-black/80 backdrop-blur-sm" onclick="document.getElementById('size-guide-modal').classList.add('hidden')"></div>
@@ -369,9 +377,13 @@
   </div>
 </div>
 
+{% endunless %}
+
 {% schema %}
 {
   "name": "Main Product",
-  "settings": []
+  "settings": [
+    { "type": "text", "id": "gift_card_delivery_text", "label": "Zustellhinweis für digitale Gutscheine" }
+  ]
 }
 {% endschema %}
