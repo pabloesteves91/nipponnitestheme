@@ -13,10 +13,12 @@
       "type": "page-oberteile",
       "settings": {
         "title": "Shop",
-        "subtitle": "Hoodies, T-Shirts, Caps und Accessoires für die JDM-Szene. Eigene Designs aus Winterthur.",
+        "subtitle": "Hoodies, T-Shirts, Caps und Accessoires",
         "collection_handle": ""
       }
     }
   },
-  "order": ["main"]
+  "order": [
+    "main"
+  ]
 }
