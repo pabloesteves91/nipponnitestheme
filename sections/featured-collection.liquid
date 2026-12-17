@@ -10,7 +10,9 @@
       <a class="nn-link" href="{% if section.settings.collection != blank %}{{ coll.url }}{% else %}/pages/shop{% endif %}">Alle ansehen</a>
     </div>
     <div class="nn-grid nn-grid--4">
-      {%- for product in coll.products limit: section.settings.products_to_show -%}
+      {%- assign _list = coll.products -%}
+      {%- if section.settings.collection == blank -%}{%- assign _list = collections.all.products | sort: 'created_at' | reverse -%}{%- endif -%}
+      {%- for product in _list limit: section.settings.products_to_show -%}
         {%- render 'product-card', product: product -%}
       {%- else -%}
         <p class="nn-muted">Noch keine Produkte in dieser Kollektion.</p>
