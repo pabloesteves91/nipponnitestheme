@@ -225,10 +225,10 @@ body { background: var(--nn-bg); color: var(--nn-ink); font-family: var(--nn-fon
 .nn-buy__actions .shopify-payment-button__button--unbranded { min-height: 52px; background: #fff !important; color: var(--nn-ink) !important; border: 1px solid var(--nn-ink) !important; font-size: 14px !important; }
 .nn-buy__actions .shopify-payment-button__more-options { color: var(--nn-muted) !important; font-size: 12px; text-decoration: underline; }
 .nn-facts-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--nn-line); }
-.nn-facts-list li { display: grid; grid-template-columns: 22px 1fr; gap: 10px; padding: 12px 0; border-bottom: 1px solid var(--nn-line); font-size: 14px; align-items: start; }
+.nn-facts-list > li { display: grid; grid-template-columns: 22px 1fr; gap: 10px; padding: 12px 0; border-bottom: 1px solid var(--nn-line); font-size: 14px; align-items: start; }
 .nn-facts-list li > svg { width: 18px; height: 18px; margin-top: 1px; }
 .nn-facts-list .nn-pay { margin-top: 8px; }
-.nn-facts-list li span b { font-weight: 600; }
+.nn-facts-list > li > span b { font-weight: 600; }
 .nn-pay, .nn-footer ul.nn-pay { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; list-style: none; margin: 0; padding: 0; }
 .nn-pay svg { height: 24px; width: auto; display: block; }
 .nn-acc { border-top: 1px solid var(--nn-ink); }

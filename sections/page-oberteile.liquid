@@ -15,7 +15,6 @@
 {%- assign coll_array = coll_data | split: '|||' -%}
 
 <div class="nn-wrap nn-plp-head">
-  <p class="nn-label">Shop</p>
   <h1 class="nn-display nn-h1">{{ section.settings.title | default: 'Shop' }}</h1>
   {%- if section.settings.subtitle != blank -%}<p class="nn-text">{{ section.settings.subtitle }}</p>{%- endif -%}
 </div>
