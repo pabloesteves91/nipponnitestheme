@@ -314,3 +314,13 @@ body { background: var(--nn-bg); color: var(--nn-ink); font-family: var(--nn-fon
 #scroll-top-btn { position: fixed; right: 16px; bottom: 24px; z-index: 40; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; background: var(--nn-ink); color: #fff; border: 0; cursor: pointer; transition: opacity .3s ease; }
 @media (min-width: 768px) { #scroll-top-btn { display: none; } }
 .opacity-0 { opacity: 0; } .pointer-events-none { pointer-events: none; }
+
+/* Text auf Foto (Custom- und Brand-Story-Hero): dunkle Abdunklung, weisse Schrift */
+.nn-photo-hero { color: #fff; }
+.nn-photo-hero > .absolute::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(17,17,17,.82) 0%, rgba(17,17,17,.45) 55%, rgba(17,17,17,.25) 100%); }
+.nn-photo-hero > .absolute > div[class*="gradient"] { display: none; }
+.nn-photo-hero h1, .nn-photo-hero h2, .nn-photo-hero p, .nn-photo-hero span, .nn-photo-hero .relative > div { color: #fff !important; }
+.nn-photo-hero p { opacity: .85; }
+.nn-photo-hero a[class*="from-primary"] { background: #fff !important; color: #111 !important; }
+.nn-photo-hero a[class*="border-"] { border-color: rgba(255,255,255,.6) !important; color: #fff !important; }
+.nn-photo-hero [class*="border-l-2"] { border-color: #fff !important; }

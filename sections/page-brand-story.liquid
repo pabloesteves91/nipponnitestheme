@@ -1,11 +1,11 @@
 <!-- Hero Section -->
-<header class="relative min-h-[75vh] flex items-end pt-20 pb-20 px-8 lg:px-16 overflow-hidden bg-surface">
+<header class="nn-photo-hero relative min-h-[75vh] flex items-end pt-20 pb-20 px-8 lg:px-16 overflow-hidden bg-surface">
   <div class="absolute inset-0 z-0">
     {% if section.settings.hero_image != blank %}
       <img
         src="{{ section.settings.hero_image | img_url: '2000x' }}"
         alt="{{ section.settings.hero_image.alt | default: 'JDM-Autoszene bei Nacht – Nippon Nites Brand Story' | escape }}"
-        class="w-full h-full object-cover opacity-60 contrast-125"
+        class="w-full h-full object-cover"
       >
     {% else %}
       <div class="w-full h-full bg-surface-container-high"></div>
@@ -14,7 +14,7 @@
   </div>
   <div class="relative z-10 w-full">
     <p class="font-label text-primary tracking-[0.4em] uppercase mb-4 text-sm md:text-base">ESTABLISHED IN THE DARK — WINTERTHUR × TOKYO</p>
-    <h1 class="font-headline font-black text-6xl md:text-[10rem] leading-[0.85] uppercase tracking-tighter mb-8 italic">
+    <h1 class="font-headline font-black text-6xl md:text-[10rem] leading-[0.85] uppercase tracking-tighter mb-8">
       PASSION <span>IS NOT A</span><br>CRIME.
     </h1>
     <div class="flex flex-col md:flex-row gap-12 md:items-end">
@@ -121,7 +121,7 @@
 </section>
 
 <!-- CTA -->
-<section class="relative h-[60vh] flex items-center justify-center overflow-hidden">
+<section class="nn-photo-hero relative h-[60vh] flex items-center justify-center overflow-hidden">
   <div class="absolute inset-0">
     {% if section.settings.cta_image != blank %}
       <img
@@ -135,7 +135,7 @@
   </div>
   <div class="relative z-10 text-center px-8">
     <h2 class="font-headline font-black text-6xl md:text-9xl uppercase tracking-tighter mb-12">
-      JOIN THE<br><span class="text-primary italic">UNDERGROUND</span>
+      JOIN THE<br><span>UNDERGROUND</span>
     </h2>
     <div class="flex flex-col md:flex-row gap-6 justify-center">
       <a href="/pages/shop" class="bg-gradient-to-r from-primary to-primary-container px-12 py-6 font-headline font-black uppercase text-on-primary-fixed tracking-widest text-xl hover:brightness-110 active:scale-[0.98] transition-all">
