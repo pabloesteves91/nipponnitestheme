@@ -59,8 +59,10 @@
         <a href="{{ section.settings.tiktok_url | default: 'https://www.tiktok.com/@nippon_nites' }}" target="_blank" rel="noopener">TikTok</a>
         {%- if section.settings.youtube_url != blank -%}<a href="{{ section.settings.youtube_url }}" target="_blank" rel="noopener">YouTube</a>{%- endif -%}
       </div>
-      <p style="margin:0;">&copy; {{ 'now' | date: '%Y' }} {{ shop.name }} · Winterthur ·
-        {%- for policy in shop.policies -%}{%- if policy.body != blank -%}{%- assign _pl = policy.title | downcase -%}{%- unless _pl contains 'widerruf' %} <a href="{{ policy.url }}" style="font-size:12px;color:inherit;">{{ policy.title }}</a>{%- endunless -%}{%- endif -%}{%- endfor -%}
+      <p class="nn-footer__legal">&copy; {{ 'now' | date: '%Y' }} {{ shop.name }}, Winterthur
+        {%- if shop.privacy_policy %} <a href="{{ shop.privacy_policy.url }}">Datenschutz</a>{% endif -%}
+        {%- if shop.terms_of_service %} <a href="{{ shop.terms_of_service.url }}">AGB</a>{% endif -%}
+        {%- for policy in shop.policies -%}{%- if policy.url contains 'legal-notice' %} <a href="{{ policy.url }}">Impressum</a>{% endif -%}{%- endfor -%}
       </p>
     </div>
   </div>

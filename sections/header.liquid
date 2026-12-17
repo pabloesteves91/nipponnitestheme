@@ -3,7 +3,7 @@
     <div class="nn-header__row">
       <button id="mobile-menu-btn" class="nn-header__act nn-header__menu-btn" type="button" aria-expanded="false" aria-controls="mobile-nav">Menü</button>
 
-      <a href="/" class="nn-header__logo" aria-label="{{ shop.name }} – Startseite">
+      <a href="/" class="nn-header__logo{% unless section.settings.logo_original_colors %} nn-header__logo--invert{% endunless %}" aria-label="{{ shop.name }} – Startseite">
         {%- if section.settings.logo != blank -%}
           <img src="{{ section.settings.logo | image_url: width: 240 }}" alt="{{ shop.name }}" width="{{ section.settings.logo.width }}" height="{{ section.settings.logo.height }}">
         {%- else -%}
@@ -45,6 +45,7 @@
   "name": "Header",
   "settings": [
     { "type": "image_picker", "id": "logo", "label": "Logo" },
+    { "type": "checkbox", "id": "logo_original_colors", "label": "Logo in Originalfarben zeigen", "info": "Aus: ein weisses Logo wird automatisch schwarz dargestellt. Einschalten, wenn du ein dunkles Logo hochlädst.", "default": false },
     { "type": "link_list", "id": "menu", "label": "Navigation", "default": "main-menu" }
   ]
 }
