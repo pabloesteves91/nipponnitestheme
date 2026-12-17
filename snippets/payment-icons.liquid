@@ -1,0 +1,6 @@
+{%- comment -%} Zahlarten: offizielle Shopify-Icons der im Shop aktivierten Zahlarten (inkl. TWINT, falls aktiv) {%- endcomment -%}
+<ul class="nn-pay" aria-label="Zahlarten" style="list-style:none;margin:0;padding:0;">
+  {%- for type in shop.enabled_payment_types -%}
+    <li>{{ type | payment_type_svg_tag }}</li>
+  {%- endfor -%}
+</ul>

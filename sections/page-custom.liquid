@@ -5,7 +5,7 @@
       <img
         src="{{ section.settings.hero_image | img_url: '2000x' }}"
         alt="{{ section.settings.hero_image.alt | default: 'Custom Hoodie mit deinem eigenen Auto – Nippon Nites' | escape }}"
-        class="w-full h-full object-cover brightness-50"
+        class="w-full h-full object-cover "
       >
     {% else %}
       <div class="w-full h-full bg-surface-container-high"></div>
@@ -15,7 +15,7 @@
   <div class="relative z-10 w-full px-8 pb-16 md:pb-24 flex flex-col items-start max-w-7xl mx-auto">
     <span class="font-label text-primary uppercase tracking-[0.4em] mb-4 text-sm">Individualität ohne Kompromisse</span>
     <h1 class="font-headline text-6xl md:text-9xl font-black uppercase tracking-tighter leading-[0.85] mb-8 max-w-4xl">
-      Bestelle deinen <span style="-webkit-text-stroke: 2px #ffb4a9; color: transparent;">eigenen</span> Merch
+      Bestelle deinen <span>eigenen</span> Merch
     </h1>
     <a
       href="{{ section.settings.cta_url | default: '/pages/shop?filter=custom' }}"
@@ -48,7 +48,7 @@
           <img
             src="{{ section.settings.step1_image | img_url: '600x' }}"
             alt="{{ section.settings.step1_image.alt | default: 'Schritt 1: Hoodie oder T-Shirt auswählen' | escape }}"
-            class="w-full grayscale brightness-75"
+            class="w-full "
           >
         {% else %}
           <div class="w-full h-32 bg-surface-container-highest flex items-center justify-center">
@@ -87,7 +87,7 @@
           <img
             src="{{ section.settings.step3_image | img_url: '600x' }}"
             alt="{{ section.settings.step3_image.alt | default: 'Schritt 3: Produktion und Versand deines Unikats' | escape }}"
-            class="w-full brightness-50"
+            class="w-full "
           >
         {% else %}
           <div class="w-full h-32 bg-surface-container-highest flex items-center justify-center">
@@ -108,7 +108,7 @@
         <img
           src="{{ section.settings.passion_image | img_url: '1200x' }}"
           alt="{{ section.settings.passion_image.alt | default: 'JDM-Auto bei Nacht – Passion is not a crime' | escape }}"
-          class="w-full h-auto object-cover grayscale"
+          class="w-full h-auto object-cover "
         >
       {% else %}
         <div class="aspect-[4/3] bg-surface-container-high"></div>

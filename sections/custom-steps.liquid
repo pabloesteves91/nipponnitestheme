@@ -1,0 +1,67 @@
+{%- comment -%} Startseite: Custom-Service erklärt in drei Schritten {%- endcomment -%}
+{%- assign _p = all_products[section.settings.product] -%}
+{%- assign _img = section.settings.image | default: _p.featured_media.preview_image -%}
+<section class="nn-section">
+  <div class="nn-wrap nn-custom">
+    <div class="nn-custom__media">
+      {%- if _img != blank -%}
+        <img src="{{ _img | image_url: width: 1100 }}" alt="{{ _img.alt | default: section.settings.title | escape }}" width="1100" height="1100" loading="lazy">
+      {%- endif -%}
+    </div>
+    <div>
+      {%- if section.settings.eyebrow != blank -%}<p class="nn-label" style="margin-bottom:8px;">{{ section.settings.eyebrow }}</p>{%- endif -%}
+      <h2 class="nn-display nn-h2">{{ section.settings.title }}</h2>
+      {%- if section.settings.text != blank -%}<div class="nn-text" style="margin-top:16px;">{{ section.settings.text }}</div>{%- endif -%}
+
+      {%- if section.blocks.size > 0 -%}
+        <ol class="nn-steps">
+          {%- for block in section.blocks -%}
+            <li {{ block.shopify_attributes }}><strong>{{ block.settings.title }}</strong><span>{{ block.settings.text }}</span></li>
+          {%- endfor -%}
+        </ol>
+      {%- endif -%}
+
+      <ul class="nn-facts">
+        {%- if _p != blank -%}
+          {%- assign _f = 1 -%}
+          {%- if _p.handle == 'custom-hoodie-t-shirt' or _p.handle == 'custom-t-shirt' -%}{%- assign _f = 0.8 -%}{%- endif -%}
+          <li><span>Preis</span>ab {{ _p.price_min | times: _f | round | money }}</li>
+        {%- endif -%}
+        {%- if section.settings.duration != blank -%}<li><span>Dauer</span>{{ section.settings.duration }}</li>{%- endif -%}
+        {%- if section.settings.note != blank -%}<li><span>Hinweis</span>{{ section.settings.note }}</li>{%- endif -%}
+      </ul>
+
+      <div style="display:flex;flex-wrap:wrap;gap:8px;">
+        <a href="{{ section.settings.cta_url | default: '/collections/custom' }}" class="nn-btn">{{ section.settings.cta_label }}</a>
+        {%- if section.settings.cta2_label != blank -%}<a href="{{ section.settings.cta2_url }}" class="nn-btn nn-btn--ghost">{{ section.settings.cta2_label }}</a>{%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Custom in Schritten",
+  "max_blocks": 5,
+  "settings": [
+    { "type": "product", "id": "product", "label": "Custom-Produkt (für Bild und ab-Preis)" },
+    { "type": "image_picker", "id": "image", "label": "Eigenes Bild (optional)" },
+    { "type": "text", "id": "eyebrow", "label": "Kleiner Titel", "default": "Custom" },
+    { "type": "text", "id": "title", "label": "Titel", "default": "Dein Auto auf deinem Hoodie" },
+    { "type": "richtext", "id": "text", "label": "Text" },
+    { "type": "text", "id": "duration", "label": "Dauer", "default": "Design 1–2 Wochen + Lieferung 10–20 Werktage" },
+    { "type": "text", "id": "note", "label": "Hinweis", "default": "Unikat, vom Umtausch ausgeschlossen" },
+    { "type": "text", "id": "cta_label", "label": "Button", "default": "Custom bestellen" },
+    { "type": "url", "id": "cta_url", "label": "Button-Link" },
+    { "type": "text", "id": "cta2_label", "label": "Zweiter Button (optional)", "default": "So funktioniert's" },
+    { "type": "url", "id": "cta2_url", "label": "Zweiter Button-Link" }
+  ],
+  "blocks": [
+    { "type": "step", "name": "Schritt", "settings": [
+      { "type": "text", "id": "title", "label": "Titel", "default": "Schritt" },
+      { "type": "text", "id": "text", "label": "Text" }
+    ] }
+  ],
+  "presets": [{ "name": "Custom in Schritten" }]
+}
+{% endschema %}

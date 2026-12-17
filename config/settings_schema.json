@@ -21,5 +21,26 @@
         "info": "Ideal 1200 × 630 px. Wird mittig auf dieses Format zugeschnitten."
       }
     ]
+  },
+  {
+    "name": "Versand",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Zeigt im Warenkorb an, wie viel bis zum Gratisversand fehlt. Die Schwelle selbst stellst du in Shopify unter Einstellungen → Versand ein, dieser Hinweis muss dazu passen."
+      },
+      {
+        "type": "checkbox",
+        "id": "free_shipping_enabled",
+        "label": "Gratisversand-Hinweis anzeigen",
+        "default": false
+      },
+      {
+        "type": "number",
+        "id": "free_shipping_threshold",
+        "label": "Gratisversand ab (CHF)",
+        "default": 100
+      }
+    ]
   }
 ]

@@ -1,0 +1,38 @@
+{%- comment -%} Startseite: Einstieg in die Kategorien {%- endcomment -%}
+<section class="nn-section">
+  <div class="nn-wrap">
+    <div class="nn-head">
+      <h2 class="nn-display nn-h2">{{ section.settings.title }}</h2>
+    </div>
+    <div class="nn-cats">
+      {%- for block in section.blocks -%}
+        {%- assign _c = collections[block.settings.collection] -%}
+        {%- assign _img = block.settings.image | default: _c.image | default: _c.products.first.featured_media.preview_image -%}
+        <a class="nn-cat" href="{{ _c.url | default: '/pages/shop' }}" {{ block.shopify_attributes }}>
+          <div class="nn-cat__media">
+            {%- if _img != blank -%}<img src="{{ _img | image_url: width: 700 }}" alt="{{ block.settings.label | default: _c.title | escape }}" width="700" height="875" loading="lazy">{%- endif -%}
+          </div>
+          <div class="nn-cat__name"><span>{{ block.settings.label | default: _c.title }}</span><span class="nn-muted" style="font-family:var(--nn-mono);font-size:11px;font-weight:400;">{{ _c.products_count }}</span></div>
+        </a>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Kategorien",
+  "max_blocks": 4,
+  "settings": [
+    { "type": "text", "id": "title", "label": "Titel", "default": "Kategorien" }
+  ],
+  "blocks": [
+    { "type": "category", "name": "Kategorie", "settings": [
+      { "type": "collection", "id": "collection", "label": "Kollektion" },
+      { "type": "text", "id": "label", "label": "Name (leer = Kollektionsname)" },
+      { "type": "image_picker", "id": "image", "label": "Eigenes Bild (optional)" }
+    ] }
+  ],
+  "presets": [{ "name": "Kategorien" }]
+}
+{% endschema %}

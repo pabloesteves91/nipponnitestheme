@@ -33,52 +33,35 @@
       ],
       "settings": {}
     },
-    "hero_product": {
-      "type": "hero-product",
-      "settings": {
-        "product": "wheelhead-niko-premium",
-        "product_alt": "wheelhead-niko-light",
-        "badge": "Neu",
-        "eyebrow": "Unser Maskottchen",
-        "headline_line1": "WHEELHEAD",
-        "headline_outline": "NIKO",
-        "text": "Niko ist das Gesicht von Nippon Nites. Als PREMIUM mit komplett gesticktem Rückenmotiv auf 280 g/m² Heavyweight-Baumwolle, oder als LIGHT mit Print.",
-        "price_note": "LIGHT (Print) oder PREMIUM (voll gestickt)",
-        "cta_primary_label": "Jetzt shoppen",
-        "cta_primary_url": "/products/wheelhead-niko-premium",
-        "cta_secondary_label": "Alle Drops",
-        "cta_secondary_url": "/pages/shop"
-      }
-    },
     "trust": {
       "type": "trust-strip",
       "blocks": {
         "t1": {
           "type": "item",
           "settings": {
-            "icon": "payments",
+            "title": "Bezahlen",
             "text": "TWINT, PayPal & Karte"
           }
         },
         "t2": {
           "type": "item",
           "settings": {
-            "icon": "undo",
-            "text": "14 Tage Rückgaberecht"
+            "title": "Rückgabe",
+            "text": "14 Tage (ausser Custom)"
           }
         },
         "t3": {
           "type": "item",
           "settings": {
-            "icon": "draw",
-            "text": "Eigene Designs, kein KI"
+            "title": "Lieferung",
+            "text": "10–20 Werktage, weltweit"
           }
         },
         "t4": {
           "type": "item",
           "settings": {
-            "icon": "location_on",
-            "text": "Brand aus Winterthur"
+            "title": "Handgezeichnet",
+            "text": "Eigene Designs aus Winterthur"
           }
         }
       },
@@ -90,37 +73,11 @@
       ],
       "settings": {}
     },
-    "hero": {
-      "type": "hero",
-      "disabled": true,
-      "settings": {
-        "bg_image": "shopify://shop_images/Guide-to-Experience-Tokyo-Nightlife-1.jpg",
-        "bg_image_alt": "Tokyo night street",
-        "badge": "",
-        "headline_line1": "BESTELLE DEINEN",
-        "headline_outline": "EIGENEN",
-        "headline_line2": "MERCH",
-        "cta_primary_label": "Dein Merch",
-        "cta_primary_url": "/pages/shop",
-        "cta_secondary_label": "Brand Story",
-        "cta_secondary_url": "/pages/brandstory"
-      }
-    },
-    "featured_duo": {
-      "type": "featured-duo",
-      "settings": {
-        "product1": "what-the-drift",
-        "product2": "custom-t-shirt",
-        "title_line1": "Community",
-        "title_line2": "Favoriten",
-        "description": "Die meistbestellten Teile. Wähle aus verschiedenen Drops oder dein eigenes Custom-Design."
-      }
-    },
     "collection_grid": {
       "type": "featured-collection",
       "settings": {
         "eyebrow": "Shop",
-        "title": "Alle Drops",
+        "title": "Neu im Shop",
         "collection": "",
         "products_to_show": 8
       }
@@ -131,27 +88,130 @@
         "eyebrow": "Über Nippon Nites",
         "title_line1": "JDM Merch & Streetwear",
         "title_outline": "aus Winterthur",
-        "text": "<p>Nippon Nites ist eine JDM-Streetwear-Marke aus Winterthur, 2024 gegründet von Fabio Berta. Wir machen Hoodies, T-Shirts und Accessoires für alle, die Individuelles schätzen.</p><p>Mit unserem <a href=\"/collections/custom\" title=\"Custom Merch\">Custom-Service</a> wird dein eigenes Auto zum Motiv auf Hoodie oder T-Shirt. Alle Teile werden nach deiner Bestellung für dich produziert und in 10–20 Werktagen geliefert.</p>"
+        "text": "<p>Nippon Nites ist eine JDM-Streetwear-Marke aus Winterthur, 2024 gegründet von Fabio Berta. Wir machen Hoodies, T-Shirts und Accessoires für alle, die Individuelles schätzen.</p><p>Mit unserem <a href=\"/collections/custom\" title=\"Custom Merch\">Custom-Service</a> wird dein eigenes Auto zum Motiv auf Hoodie oder T-Shirt. Alle Teile werden nach deiner Bestellung für dich produziert und in 10–20 Werktagen geliefert.</p>",
+        "as_h1": false
       }
     },
-    "passion": {
-      "type": "passion-banner",
+    "split_hero": {
+      "type": "split-hero",
       "settings": {
-        "bg_text": "PASSION",
-        "headline_line1": "PASSION IS NOT",
-        "headline_line2": "A CRIME.",
-        "subline": "Street Heritage // 2024"
+        "heading": "JDM-Streetwear aus Winterthur",
+        "intro": "Eigene, von Hand gezeichnete Designs. Oder dein eigenes Auto auf Hoodie und T-Shirt.",
+        "left_product": "wheelhead-niko-light",
+        "left_label": "Neuer Drop",
+        "left_title": "Wheelhead Niko",
+        "left_text": "Print oder voll gestickt",
+        "left_cta": "Zum Drop",
+        "left_url": "/products/wheelhead-niko-light",
+        "right_product": "custom-hoodie-t-shirt",
+        "right_label": "Custom",
+        "right_title": "Dein Auto auf deinem Hoodie",
+        "right_text": "Von Hand gezeichnet",
+        "right_cta": "Custom bestellen",
+        "right_url": "/collections/custom"
+      }
+    },
+    "custom_steps": {
+      "type": "custom-steps",
+      "blocks": {
+        "s1": {
+          "type": "step",
+          "settings": {
+            "title": "Bestellen",
+            "text": "Wähle Hoodie oder T-Shirt und bestelle im Shop."
+          }
+        },
+        "s2": {
+          "type": "step",
+          "settings": {
+            "title": "Fotos schicken",
+            "text": "Wir melden uns per E-Mail. Du schickst Fotos deines Autos und deine Ideen."
+          }
+        },
+        "s3": {
+          "type": "step",
+          "settings": {
+            "title": "Design abstimmen",
+            "text": "Wir zeichnen dein Auto von Hand und passen es mit dir an, bis es stimmt."
+          }
+        },
+        "s4": {
+          "type": "step",
+          "settings": {
+            "title": "Produktion & Versand",
+            "text": "Dein Unikat wird gedruckt und bestickt und kommt zu dir nach Hause."
+          }
+        }
+      },
+      "block_order": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "settings": {
+        "product": "custom-hoodie-t-shirt",
+        "eyebrow": "Custom",
+        "title": "Dein Auto auf deinem Hoodie",
+        "text": "<p>Jedes Custom-Teil ist ein Unikat: Wir illustrieren dein Fahrzeug von Hand, ohne KI, und setzen es mit deinen Wünschen um.</p>",
+        "duration": "Design 1–2 Wochen + Lieferung 10–20 Werktage",
+        "note": "Unikat, vom Umtausch ausgeschlossen",
+        "cta_label": "Custom bestellen",
+        "cta_url": "/collections/custom",
+        "cta2_label": "Fragen & Antworten",
+        "cta2_url": "/pages/faq"
+      }
+    },
+    "category_tiles": {
+      "type": "category-tiles",
+      "blocks": {
+        "c1": {
+          "type": "category",
+          "settings": {
+            "collection": "hoodies",
+            "label": "Hoodies"
+          }
+        },
+        "c2": {
+          "type": "category",
+          "settings": {
+            "collection": "t-shirts",
+            "label": "T-Shirts"
+          }
+        },
+        "c3": {
+          "type": "category",
+          "settings": {
+            "collection": "accessoires",
+            "label": "Accessoires"
+          }
+        },
+        "c4": {
+          "type": "category",
+          "settings": {
+            "collection": "gutscheine",
+            "label": "Gutscheine"
+          }
+        }
+      },
+      "block_order": [
+        "c1",
+        "c2",
+        "c3",
+        "c4"
+      ],
+      "settings": {
+        "title": "Kategorien"
       }
     }
   },
   "order": [
     "17829755496dd863a1",
-    "hero_product",
-    "trust",
-    "hero",
-    "featured_duo",
+    "split_hero",
     "collection_grid",
+    "custom_steps",
+    "category_tiles",
     "brand_intro",
-    "passion"
+    "trust"
   ]
 }

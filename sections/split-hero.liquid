@@ -1,0 +1,79 @@
+{%- comment -%} Startseiten-Einstieg: H1 + zwei gleichwertige Kacheln (aktueller Drop / Custom) {%- endcomment -%}
+<section class="nn-hero">
+  <div class="nn-wrap">
+    <div class="nn-hero__intro">
+      <h1 class="nn-display nn-h1">{{ section.settings.heading }}</h1>
+      {%- if section.settings.intro != blank -%}<p class="nn-text">{{ section.settings.intro }}</p>{%- endif -%}
+    </div>
+
+    <div class="nn-hero__grid">
+      {%- for i in (1..2) -%}
+        {%- if i == 1 -%}
+          {%- assign _p = all_products[section.settings.left_product] -%}
+          {%- assign _img = section.settings.left_image | default: _p.featured_media.preview_image -%}
+          {%- assign _label = section.settings.left_label -%}{%- assign _title = section.settings.left_title | default: _p.title -%}
+          {%- assign _sub = section.settings.left_text -%}{%- assign _cta = section.settings.left_cta -%}
+          {%- assign _url = section.settings.left_url | default: _p.url -%}
+        {%- else -%}
+          {%- assign _p = all_products[section.settings.right_product] -%}
+          {%- assign _img = section.settings.right_image | default: _p.featured_media.preview_image -%}
+          {%- assign _label = section.settings.right_label -%}{%- assign _title = section.settings.right_title | default: _p.title -%}
+          {%- assign _sub = section.settings.right_text -%}{%- assign _cta = section.settings.right_cta -%}
+          {%- assign _url = section.settings.right_url | default: _p.url -%}
+        {%- endif -%}
+
+        {%- comment -%} ab-Preis nach automatischem Rabatt (gleiche Regel wie snippets/product-card) {%- endcomment -%}
+        {%- assign _from = '' -%}
+        {%- if _p != blank -%}
+          {%- assign _f = 1 -%}
+          {%- if _p.handle == 'custom-hoodie-t-shirt' or _p.handle == 'custom-t-shirt' -%}{%- assign _f = 0.8 -%}{%- endif -%}
+          {%- if _p.handle == 'wheelhead-niko-light' or _p.handle == 'wheelhead-niko-premium' -%}{%- assign _f = 0.85 -%}{%- endif -%}
+          {%- assign _from = _p.price_min | times: _f | round -%}
+        {%- endif -%}
+
+        <a class="nn-tile" href="{{ _url | default: '/pages/shop' }}">
+          <div class="nn-tile__media">
+            {%- if _img != blank -%}
+              <img src="{{ _img | image_url: width: 1200 }}" srcset="{{ _img | image_url: width: 600 }} 600w, {{ _img | image_url: width: 1200 }} 1200w" sizes="(min-width: 768px) 50vw, 100vw" alt="{{ _img.alt | default: _title | escape }}" width="1200" height="900" fetchpriority="high">
+            {%- endif -%}
+          </div>
+          <div class="nn-tile__body">
+            {%- if _label != blank -%}<p class="nn-label">{{ _label }}</p>{%- endif -%}
+            <div>
+              <h2 class="nn-display nn-tile__title">{{ _title }}</h2>
+              <p class="nn-tile__sub">{{ _sub }}{% if _from != '' %}{% if _sub != blank %} · {% endif %}ab {{ _from | money }}{% endif %}</p>
+            </div>
+            <span class="nn-btn nn-tile__cta">{{ _cta | default: 'Ansehen' }}</span>
+          </div>
+        </a>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Einstieg (2 Kacheln)",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Hauptüberschrift (H1)", "default": "JDM-Streetwear aus Winterthur" },
+    { "type": "text", "id": "intro", "label": "Kurzer Text daneben", "default": "Eigene, von Hand gezeichnete Designs. Oder dein Auto auf deinem Hoodie." },
+    { "type": "header", "content": "Linke Kachel" },
+    { "type": "product", "id": "left_product", "label": "Produkt (für Bild und Preis)" },
+    { "type": "image_picker", "id": "left_image", "label": "Eigenes Bild (optional)" },
+    { "type": "text", "id": "left_label", "label": "Kleiner Titel", "default": "Neuer Drop" },
+    { "type": "text", "id": "left_title", "label": "Titel (leer = Produktname)" },
+    { "type": "text", "id": "left_text", "label": "Text" },
+    { "type": "text", "id": "left_cta", "label": "Button", "default": "Zum Drop" },
+    { "type": "url", "id": "left_url", "label": "Link (leer = Produkt)" },
+    { "type": "header", "content": "Rechte Kachel" },
+    { "type": "product", "id": "right_product", "label": "Produkt (für Bild und Preis)" },
+    { "type": "image_picker", "id": "right_image", "label": "Eigenes Bild (optional)" },
+    { "type": "text", "id": "right_label", "label": "Kleiner Titel", "default": "Custom" },
+    { "type": "text", "id": "right_title", "label": "Titel (leer = Produktname)" },
+    { "type": "text", "id": "right_text", "label": "Text" },
+    { "type": "text", "id": "right_cta", "label": "Button", "default": "Custom bestellen" },
+    { "type": "url", "id": "right_url", "label": "Link (leer = Produkt)" }
+  ],
+  "presets": [{ "name": "Einstieg (2 Kacheln)" }]
+}
+{% endschema %}

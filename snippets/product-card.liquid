@@ -1,0 +1,60 @@
+{%- comment -%}
+  Produktkarte – einzige Quelle für Karten in Startseite, Shop, Kollektionen und Cross-Sell.
+  Parameter: product (Pflicht), extra_class (optional, z. B. 'product-card' für die Filter-JS),
+             data_attrs (optional, fertiger String mit data-Attributen), eager (optional, Bild sofort laden)
+  Rabattlogik (_factor) muss zu den automatischen Rabatten in Shopify passen:
+  Custom −20 %, Wheelhead Niko −15 %.
+{%- endcomment -%}
+{%- assign _factor = 1 -%}
+{%- if product.handle == 'custom-hoodie-t-shirt' or product.handle == 'custom-t-shirt' -%}{%- assign _factor = 0.8 -%}{%- endif -%}
+{%- if product.handle == 'wheelhead-niko-light' or product.handle == 'wheelhead-niko-premium' -%}{%- assign _factor = 0.85 -%}{%- endif -%}
+{%- assign _price = product.price_min | times: _factor | round -%}
+{%- assign _was = product.price_min -%}
+{%- if _factor == 1 and product.compare_at_price_min > product.price_min -%}{%- assign _was = product.compare_at_price_min -%}{%- endif -%}
+{%- assign _on_sale = false -%}{%- assign _pct = 0 -%}
+{%- if _was > _price -%}{%- assign _on_sale = true -%}{%- assign _pct = _was | minus: _price | times: 100.0 | divided_by: _was | round -%}{%- endif -%}
+{%- assign _alt_img = product.media[1].preview_image -%}
+
+{%- assign _meta = product.type -%}
+{%- for option in product.options_with_values -%}
+  {%- assign _on = option.name | downcase -%}
+  {%- if _on contains 'farbe' or _on contains 'color' or _on contains 'colour' -%}
+    {%- if option.values.size > 1 -%}{%- assign _meta = option.values.size | append: ' Farben' -%}{%- else -%}{%- assign _meta = product.type | append: ' · ' | append: option.values.first -%}{%- endif -%}
+  {%- endif -%}
+{%- endfor -%}
+
+<a href="{{ product.url }}" class="nn-card {{ extra_class }}" {{ data_attrs }}>
+  <div class="nn-card__media">
+    {%- if product.featured_media -%}
+      <img class="nn-card__main{% if _alt_img %} has-alt{% endif %}" src="{{ product.featured_media.preview_image | image_url: width: 800 }}"
+        srcset="{{ product.featured_media.preview_image | image_url: width: 400 }} 400w, {{ product.featured_media.preview_image | image_url: width: 800 }} 800w"
+        sizes="(min-width: 1200px) 25vw, (min-width: 768px) 33vw, 50vw"
+        alt="{{ product.featured_media.alt | default: product.title | escape }}" width="800" height="800" {% if eager %}fetchpriority="high"{% else %}loading="lazy"{% endif %}>
+      {%- if _alt_img -%}
+        <img class="nn-card__alt" src="{{ _alt_img | image_url: width: 800 }}" alt="" width="800" height="800" loading="lazy" aria-hidden="true">
+      {%- endif -%}
+    {%- endif -%}
+    <div class="nn-card__tags">
+      {%- if product.available == false -%}
+        <span class="nn-tag">Ausverkauft</span>
+      {%- elsif _on_sale -%}
+        <span class="nn-tag nn-tag--red">−{{ _pct }} %</span>
+      {%- elsif product.tags contains 'neu' or product.tags contains 'new' -%}
+        <span class="nn-tag">Neu</span>
+      {%- endif -%}
+    </div>
+  </div>
+  <div class="nn-card__body">
+    <h3 class="nn-card__title">{{ product.title }}</h3>
+    {%- if _meta != blank -%}<p class="nn-card__meta">{{ _meta }}</p>{%- endif -%}
+    <p class="nn-card__price">
+      {%- if product.price_varies and _factor == 1 -%}ab {% endif -%}
+      <span class="nn-price{% if _on_sale %} nn-price--sale{% endif %}">{{ _price | money }}</span>
+      {%- if _on_sale -%}<s class="nn-price__was">{{ _was | money }}</s>{%- endif -%}
+    </p>
+    {%- assign _rc = product.metafields.reviews.rating_count.value | default: 0 | plus: 0 -%}
+    {%- if _rc > 0 -%}
+      <p class="nn-card__rating">★ {{ product.metafields.reviews.rating.value.rating | round: 1 }} ({{ _rc }})</p>
+    {%- endif -%}
+  </div>
+</a>
