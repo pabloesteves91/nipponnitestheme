@@ -223,6 +223,7 @@
 
 {%- if product.available -%}
 <div class="nn-sticky" id="nn-sticky" aria-hidden="true">
+  {%- if product.featured_image -%}<img class="nn-sticky__img" src="{{ product.featured_image | image_url: width: 120 }}" alt="" width="52" height="52" loading="lazy">{%- endif -%}
   <div class="nn-sticky__info">
     <div class="nn-sticky__t">{{ _title }}</div>
     <div class="nn-sticky__p" id="nn-sticky-price">{{ _variant.price | times: _factor | round | money }}</div>
