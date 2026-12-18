@@ -105,6 +105,7 @@
   .nn-sticky__p{font-family:'Space Grotesk',sans-serif;font-size:14px;color:#ffb4a9;}
   .nn-sticky__btn{background:linear-gradient(to right,#ffb4a9,#fb5a48);color:#410000;font-family:'Space Grotesk',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.08em;font-size:13px;padding:14px 18px;border:0;cursor:pointer;}
   #scroll-top-btn{bottom:88px !important;}
+  .nn-sticky__img{width:44px;height:44px;object-fit:cover;flex-shrink:0;background:#1b1b1b;display:block;}
   @media (min-width:768px){
     .nn-pdp{grid-template-columns:7fr 5fr;}
     .nn-pdp__media{grid-column:1;grid-row:1;padding:48px;}
@@ -112,7 +113,9 @@
     .nn-pdp__buy{grid-column:2;grid-row:1 / span 2;align-self:start;position:sticky;top:5rem;padding:64px;}
     .nn-pdp__slider{aspect-ratio:3/4;}
     .nn-pdp__title{font-size:64px;}
-    .nn-sticky{display:none;}
+    .nn-sticky{left:50%;right:auto;bottom:24px;width:min(560px,calc(100% - 48px));padding:12px;border:1px solid rgba(255,255,255,.12);box-shadow:0 32px 64px rgba(0,0,0,.5);transform:translate(-50%,160%);}
+    .nn-sticky.is-visible{transform:translate(-50%,0);}
+    .nn-sticky__img{width:52px;height:52px;}
   }
 </style>
 <div class="nn-pdp bg-surface">
@@ -325,6 +328,7 @@
 
 {% if product.available %}
 <div class="nn-sticky" id="nn-sticky" aria-hidden="true">
+  {%- if product.featured_image -%}<img class="nn-sticky__img" src="{{ product.featured_image | image_url: width: 120 }}" alt="" width="52" height="52" loading="lazy">{%- endif -%}
   <div class="nn-sticky__info">
     <div class="nn-sticky__t">{{ product.title }}</div>
     <div class="nn-sticky__p" id="nn-sticky-price">{% if _factor != 1 %}{{ product.price | times: _factor | round | money }}{% else %}{{ product.price | money }}{% endif %}</div>
