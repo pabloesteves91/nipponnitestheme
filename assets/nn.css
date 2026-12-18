@@ -324,3 +324,4 @@ body { background: var(--nn-bg); color: var(--nn-ink); font-family: var(--nn-fon
 .nn-photo-hero a[class*="from-primary"] { background: #fff !important; color: #111 !important; }
 .nn-photo-hero a[class*="border-"] { border-color: rgba(255,255,255,.6) !important; color: #fff !important; }
 .nn-photo-hero [class*="border-l-2"] { border-color: #fff !important; }
+.nn-photo-hero [class*="text-primary"] { color: rgba(255,255,255,.55) !important; }
