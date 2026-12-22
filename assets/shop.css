@@ -83,6 +83,7 @@ a.hinweis:hover{text-decoration:underline}
 @media (min-width:900px){.raster{grid-template-columns:repeat(3,1fr);gap:48px 8px}.raster--vier{grid-template-columns:repeat(4,1fr)}}
 .karte{position:relative}
 .karte__bild{background:var(--beton);aspect-ratio:1/1;display:block;overflow:hidden}
+.karte__bild img,.galerie__bahn img,.galerie__klein img,.paar__stoff img{clip-path:inset(1%)}
 .karte__bild img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
 .karte__text{padding:12px 12px 0 16px}
 .karte h3{font-size:16px;font-weight:500;line-height:1.25;overflow-wrap:break-word}
@@ -95,8 +96,10 @@ a.hinweis:hover{text-decoration:underline}
 .randlos>.titelzeile{padding-inline:var(--rand)}
 @media (min-width:900px){.randlos{padding-inline:var(--rand)}.randlos>.titelzeile{padding-inline:0}}
 .preis{font-variant-numeric:tabular-nums}
-.preis s{color:var(--grau);margin-right:6px}
-.preis--neu{color:var(--rot);font-weight:600}
+.preis s{color:var(--grau);margin-right:6px;white-space:nowrap}
+.preis--neu{color:var(--rot);font-weight:600;white-space:nowrap}
+.art{color:var(--grau);white-space:nowrap}
+.fest{white-space:nowrap}
 
 .filter{display:flex;gap:8px;overflow-x:auto;padding:4px var(--rand) 24px;scrollbar-width:none}
 .filter::-webkit-scrollbar{display:none}
@@ -122,6 +125,11 @@ a.hinweis:hover{text-decoration:underline}
 .schritte li::before{content:counter(s);font-size:28px;font-weight:600;line-height:1}
 .schritte p{margin-top:4px;max-width:56ch}
 
+.gross{width:100%;aspect-ratio:3/2;object-fit:cover}
+.teilung{display:grid;gap:24px}
+.randlos.teilung>h2{padding-inline:var(--rand)}
+@media (min-width:900px){.gross{aspect-ratio:2/1;object-position:50% 45%}.teilung{grid-template-columns:5fr 7fr;gap:64px}.teilung .text{max-width:640px}.randlos.teilung>h2{padding-inline:0}.raster--zwei{grid-template-columns:1fr 1fr}}
+
 /* Fotos */
 .fotos{display:flex;gap:4px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--rand);padding-inline:var(--rand)}
 .fotos li{flex:0 0 76%;scroll-snap-align:start}
@@ -140,7 +148,8 @@ a.hinweis:hover{text-decoration:underline}
 
 .person{display:grid;gap:24px}
 .person img.person__bild{width:100%;aspect-ratio:4/5;object-fit:cover}
-.person__name{width:200px;margin:8px 0 0 -8px}
+.unterschrift{display:block;position:relative;width:180px;height:140px;overflow:hidden}
+.unterschrift img{position:absolute;left:-122px;top:-76px;width:500px;max-width:none}
 @media (min-width:900px){.person{grid-template-columns:5fr 7fr;gap:64px;align-items:center}}
 
 .antworten{display:grid;gap:32px}
@@ -193,6 +202,7 @@ a.hinweis:hover{text-decoration:underline}
 .leiste img{width:48px;height:48px;object-fit:contain;background:var(--beton)}
 .leiste__text{flex:1;min-width:0;line-height:1.25}
 .leiste__text b{display:block;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.leiste s{display:none}
 .leiste .knopf{width:auto;min-height:48px;padding:10px 16px;font-size:16px}
 @media (min-width:900px){.leiste{inset:auto auto 24px 50%;width:560px;border:1px solid #000;border-radius:12px;padding:12px;transform:translate(-50%,160%)}.leiste.da{transform:translate(-50%,0)}}
 
@@ -254,6 +264,7 @@ details.frage>div{padding-bottom:24px;max-width:65ch}
 .fuss__news .knopf{min-height:48px;padding-inline:16px;font-size:16px}
 .fuss__ende{margin-top:40px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
 .fuss .leise{color:#4c5153}
+@media (max-width:899px){.fuss__spalten{grid-template-columns:1fr 1fr;column-gap:16px}.fuss__spalten>div{grid-column:1/-1}}
 @media (min-width:900px){.fuss__spalten{grid-template-columns:4fr 2fr 2fr 3fr;gap:48px}.fuss li a{min-height:32px}}
 .hoch{position:fixed;right:16px;bottom:16px;z-index:14;width:48px;height:48px;border:1px solid #000;border-radius:8px;background:#fff;visibility:hidden}
 .hoch.da{visibility:visible}

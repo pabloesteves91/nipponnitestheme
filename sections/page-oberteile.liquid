@@ -1,6 +1,7 @@
 {%- assign products = collections.all.products -%}
 {%- if section.settings.collection_handle != blank -%}{%- assign products = collections[section.settings.collection_handle].products -%}{%- endif -%}
-<div class="breite seitenkopf"><h1>{{ section.settings.title }}</h1><p>{{ section.settings.subtitle }}</p></div>
+{%- assign products = products | sort: 'created_at' | reverse -%}
+<div class="breite seitenkopf"><h1>{{ section.settings.title | escape | replace: 'T-Shirts', '<span class="fest">T-Shirts</span>' }}</h1><p>{{ section.settings.subtitle }}</p></div>
 <div class="breite" style="padding-inline:0">
   <div class="filter" role="group" aria-label="Nach Art filtern">
     <button type="button" data-filter="all" aria-pressed="true">Alle</button>

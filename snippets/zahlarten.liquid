@@ -1,3 +1,5 @@
+{%- comment -%} Nur Zahlarten, die im Shop aktiv sind, TWINT zuerst {%- endcomment -%}
+{%- assign folge = 'twint,visa,master,american_express,paypal,apple_pay,google_pay' | split: ',' -%}
 <ul class="zahlarten" aria-label="Zahlarten">
-  {%- for type in shop.enabled_payment_types -%}<li>{{ type | payment_type_svg_tag }}</li>{%- endfor -%}
+  {%- for z in folge -%}{%- if shop.enabled_payment_types contains z -%}<li>{{ z | payment_type_svg_tag }}</li>{%- endif -%}{%- endfor -%}
 </ul>

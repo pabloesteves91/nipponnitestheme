@@ -3,9 +3,48 @@
     "main": {
       "type": "page-custom",
       "settings": {
-        "foto": "shopify://shop_images/IMG_0774.jpg",
-        "stoff": "shopify://shop_images/custom-hoodie-767.jpg"
-      }
+        "foto": "shopify://shop_images/IMG_0774.jpg"
+      },
+      "blocks": {
+        "z1": {
+          "type": "zeichnung",
+          "settings": {
+            "bild": "shopify://shop_images/unisex-premium-pullover-hoodie-black-back-6a62280eab028.jpg",
+            "alt": "Schwarzer Custom Hoodie mit gezeichnetem grauem Audi RS",
+            "text": "Audi RS auf Hoodie"
+          }
+        },
+        "z2": {
+          "type": "zeichnung",
+          "settings": {
+            "bild": "shopify://shop_images/unisex-premium-pullover-hoodie-black-back-6a62286230a37.jpg",
+            "alt": "Schwarzer Custom Hoodie mit gezeichnetem blauem Amerikaner und V8-Schriftzug",
+            "text": "Amerikaner mit V8 auf Hoodie"
+          }
+        },
+        "z3": {
+          "type": "zeichnung",
+          "settings": {
+            "bild": "shopify://shop_images/unisex-garment-dyed-heavyweight-t-shirt-white-back-6a6226e344a58.jpg",
+            "alt": "Weisses Custom T-Shirt mit gezeichnetem Honda Civic Type R",
+            "text": "Civic Type R auf T-Shirt"
+          }
+        },
+        "z4": {
+          "type": "zeichnung",
+          "settings": {
+            "bild": "shopify://shop_images/unisex-garment-dyed-heavyweight-t-shirt-white-back-6a6227507c492.jpg",
+            "alt": "Weisses Custom T-Shirt mit gezeichnetem Toyota Corolla",
+            "text": "Corolla auf T-Shirt"
+          }
+        }
+      },
+      "block_order": [
+        "z1",
+        "z2",
+        "z3",
+        "z4"
+      ]
     }
   },
   "order": [

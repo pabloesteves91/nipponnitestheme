@@ -1,0 +1,3 @@
+{%- comment -%} Produktname zum Anzeigen. Mit art: true kommt Hoodie oder T-Shirt dazu, weil zwei Produkte gleich heissen {%- endcomment -%}
+{{- product.title | replace: ' | ', ' ' | replace: 'Beanie - White', 'Beanie, Logo weiss' | replace: 'Beanie - Black', 'Beanie, Logo schwarz' -}}
+{%- if art and product.type == 'Hoodie' or art and product.type == 'T-Shirt' %} <span class="art">{{ product.type }}</span>{%- endif -%}

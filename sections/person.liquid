@@ -1,13 +1,13 @@
 {%- assign s = section.settings -%}
-<section class="block breite person">
-  {%- if s.bild != blank -%}{{ s.bild | image_url: width: 1200 | image_tag: class: 'person__bild', widths: '400,800,1200', sizes: '(min-width: 900px) 40vw, 100vw', loading: 'lazy', alt: s.alt }}{%- endif -%}
-  <div class="text"><h2>{{ s.titel }}</h2>{{ s.text }}
-    {%- if s.unterschrift != blank -%}<img class="person__name" src="{{ s.unterschrift | image_url: width: 500 }}" alt="Unterschrift von Fabio Berta" width="200" height="141" loading="lazy">{%- endif -%}
+<section class="block breite teilung">
+  <h2>{{ s.titel }}</h2>
+  <div class="text">{{ s.text }}
+    {%- if s.unterschrift != blank -%}<span class="unterschrift"><img src="{{ s.unterschrift | image_url: width: 1000 }}" alt="Unterschrift von Fabio Berta" width="500" height="353" loading="lazy"></span>{%- endif -%}
     <div class="aktionen"><a class="knopf" href="{% render 'whatsapp' %}" rel="noopener">Schreib mir auf WhatsApp</a><a class="link" href="/pages/brandstory">Mehr über mich</a></div>
   </div>
 </section>
 {% schema %}
 { "name": "Fabio", "settings": [
-  { "type": "image_picker", "id": "bild", "label": "Foto" }, { "type": "text", "id": "alt", "label": "Bildbeschreibung" }, { "type": "text", "id": "titel", "label": "Titel" }, { "type": "richtext", "id": "text", "label": "Text" }, { "type": "image_picker", "id": "unterschrift", "label": "Unterschrift" }
+  { "type": "text", "id": "titel", "label": "Titel" }, { "type": "richtext", "id": "text", "label": "Text" }, { "type": "image_picker", "id": "unterschrift", "label": "Unterschrift" }
 ], "presets": [{ "name": "Fabio" }] }
 {% endschema %}

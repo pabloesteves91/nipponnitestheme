@@ -1,4 +1,4 @@
-{%- assign anzahl = 0 -%}
+{%- assign anzahl = 0 -%}{%- assign titel = 'Weitere Produkte' -%}{%- case product.collections.first.handle -%}{%- when 'hoodies' -%}{%- assign titel = 'Weitere Hoodies' -%}{%- when 't-shirts' -%}{%- assign titel = 'Weitere T-Shirts' -%}{%- when 'custom' -%}{%- assign titel = 'Dein Auto gibt es auch hier' -%}{%- endcase -%}
 {%- capture karten -%}
   {%- for col in product.collections -%}
     {%- for p in col.products limit: 12 -%}
@@ -8,7 +8,7 @@
 {%- endcapture -%}
 {%- if anzahl > 0 -%}
 <section class="block breite randlos">
-  <div class="titelzeile"><h2>Auch aus dieser Ecke</h2><a class="link" href="/pages/shop">Alle Produkte</a></div>
+  <div class="titelzeile"><h2>{{ titel }}</h2><a class="link" href="/pages/shop">Alle Produkte</a></div>
   <ul class="raster raster--vier">{{ karten }}</ul>
 </section>
 {%- endif -%}

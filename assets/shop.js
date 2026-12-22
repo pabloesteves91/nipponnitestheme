@@ -21,7 +21,7 @@
   if (typeof module !== 'undefined') { module.exports = { werktagePlus: werktagePlus, spanne: spanne }; return; }
   $$('[data-lieferung]').forEach(function (el) {
     var t = el.dataset.lieferung.split(',');
-    el.textContent = 'zwischen ' + spanne(new Date(), +t[0], +t[1]);
+    el.textContent = 'zwischen dem ' + spanne(new Date(), +t[0], +t[1]);
   });
 
   /* Fenster (Warenkorb, Grössentabelle) */

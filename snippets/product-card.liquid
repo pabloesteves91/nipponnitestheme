@@ -6,7 +6,7 @@
     {%- endif -%}
   </div>
   <div class="karte__text">
-    <h3><a href="{{ product.url }}">{{ product.title | replace: ' | ', ' ' }}</a></h3>
+    <h3><a href="{{ product.url }}">{% render 'titel', product: product, art: true %}</a></h3>
     <p class="preis">{% if product.available %}{% render 'preis', product: product %}{% else %}Ausverkauft{% endif %}</p>
   </div>
 </li>

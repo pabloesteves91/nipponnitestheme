@@ -5,7 +5,7 @@
     {%- if s.bild != blank -%}<img src="{{ s.bild | image_url: width: 800 }}" srcset="{{ s.bild | image_url: width: 400 }} 400w, {{ s.bild | image_url: width: 800 }} 800w, {{ s.bild | image_url: width: 1200 }} 1200w" sizes="100vw" width="{{ s.bild.width }}" height="{{ s.bild.height }}" alt="{{ s.bild_alt | escape }}" fetchpriority="high">{%- endif -%}
   </picture>
   <div class="breite einstieg__text">
-    <h1>{{ s.titel }}</h1>
+    <h1>{{ s.titel | escape | replace: 'Celica-Fahrer', '<span class="fest">Celica-Fahrer</span>' }}</h1>
     <div><p>{{ s.text }}</p>
       <div class="aktionen"><a class="knopf" href="{{ s.link }}">{{ s.knopf }}</a><a class="link" href="{{ s.link2 }}">{{ s.knopf2 }}</a></div>
     </div>

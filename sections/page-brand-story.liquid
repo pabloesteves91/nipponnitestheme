@@ -9,7 +9,7 @@
   <h2 style="margin-top:48px">Woher die Kleider kommen</h2>
   <p>Ich habe kein Lager. Jedes Teil wird erst bedruckt oder bestickt, wenn du es bestellst, und manches kommt aus Übersee. Darum dauert die Lieferung meistens 10 bis 20 Werktage.</p>
   <p>Zur Qualität stehe ich. Kommt etwas defekt oder falsch an, schick mir ein Foto und deine Bestellnummer.</p>
-  {%- if s.unterschrift != blank -%}<img class="person__name" src="{{ s.unterschrift | image_url: width: 500 }}" alt="Unterschrift von Fabio Berta" width="200" height="141" loading="lazy">{%- endif -%}
+  {%- if s.unterschrift != blank -%}<span class="unterschrift"><img src="{{ s.unterschrift | image_url: width: 1000 }}" alt="Unterschrift von Fabio Berta" width="500" height="353" loading="lazy"></span>{%- endif -%}
   <div class="aktionen"><a class="knopf" href="/pages/shop">Zum Shop</a><a class="link" href="{% render 'whatsapp' %}" rel="noopener">Schreib mir auf WhatsApp</a></div>
 </div>
 {% schema %}

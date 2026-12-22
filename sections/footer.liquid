@@ -32,7 +32,7 @@
     <div class="fuss__ende">
       {% render 'zahlarten' %}
       <ul class="leise" style="display:flex;flex-wrap:wrap;gap:0 20px">
-        {%- for policy in shop.policies -%}{%- assign h = policy.url | split: '/' | last -%}{%- if policy.body != blank and h != 'refund-policy' and h != 'shipping-policy' -%}<li><a href="{{ policy.url }}">{{ policy.title }}</a></li>{%- endif -%}{%- endfor -%}
+        {%- for policy in shop.policies -%}{%- assign h = policy.url | split: '/' | last -%}{%- if policy.body != blank and h != 'refund-policy' and h != 'shipping-policy' -%}<li><a href="{{ policy.url }}">{% case h %}{% when 'privacy-policy' %}Datenschutz{% when 'contact-information' %}Kontaktangaben{% when 'legal-notice' %}Impressum{% when 'terms-of-service' %}AGB{% else %}{{ policy.title }}{% endcase %}</a></li>{%- endif -%}{%- endfor -%}
         <li><a href="/pages/data-sharing-opt-out">Datenschutz-Einstellungen</a></li><li><a href="/pages/sitemap">Sitemap</a></li>
       </ul>
     </div>

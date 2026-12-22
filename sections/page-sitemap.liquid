@@ -2,7 +2,7 @@
 <div class="antworten">
   <div><h2>Shop</h2><ul><li><a class="link" href="/pages/shop">Alle Produkte</a></li>{%- for c in collections -%}{%- unless c.handle == 'frontpage' -%}<li><a class="link" href="{{ c.url }}">{{ c.title }}</a></li>{%- endunless -%}{%- endfor -%}</ul></div>
   <div><h2>Infos</h2><ul><li><a class="link" href="/">Startseite</a></li><li><a class="link" href="/pages/brandstory">Über Fabio</a></li><li><a class="link" href="/pages/faq">Fragen und Antworten</a></li><li><a class="link" href="/pages/contact">Kontakt</a></li><li><a class="link" href="/pages/partner">Partner werden</a></li><li><a class="link" href="/pages/waitlist">Warteliste für Niko</a></li><li><a class="link" href="/search">Suche</a></li></ul></div>
-  <div><h2>Rechtliches</h2><ul>{%- for policy in shop.policies -%}{%- if policy.body != blank -%}<li><a class="link" href="{{ policy.url }}">{{ policy.title }}</a></li>{%- endif -%}{%- endfor -%}<li><a class="link" href="/pages/widerruf-formular">Widerruf (EU)</a></li></ul></div>
+  <div><h2>Rechtliches</h2><ul>{%- for policy in shop.policies -%}{%- if policy.body != blank -%}<li>{%- assign h = policy.url | split: '/' | last -%}<a class="link" href="{{ policy.url }}">{% case h %}{% when 'privacy-policy' %}Datenschutz{% when 'contact-information' %}Kontaktangaben{% when 'legal-notice' %}Impressum{% when 'terms-of-service' %}AGB{% when 'refund-policy' %}Rückgabe{% when 'shipping-policy' %}Versand{% else %}{{ policy.title }}{% endcase %}</a></li>{%- endif -%}{%- endfor -%}<li><a class="link" href="/pages/widerruf-formular">Widerruf (EU)</a></li></ul></div>
 </div></div>
 {% schema %}
 { "name": "Sitemap", "settings": [], "presets": [{ "name": "Sitemap" }] }

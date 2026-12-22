@@ -105,7 +105,7 @@
   </div>
 
   <div class="kauf">
-    <h1>{{ product.title | replace: ' | ', ' ' }}</h1>
+    <h1>{% render 'titel', product: product, art: true %}</h1>
     <p class="preis kauf__preis" data-preis>{% if _f < 1 %}<s>{{ aktuell.price | money }}</s><span class="preis--neu">{{ aktuell.price | times: _f | round | money }}</span>{% else %}{{ aktuell.price | money }}{% endif %}</p>
     {% render 'sterne', product: product %}
 
@@ -166,7 +166,7 @@
       <div><dt>Zahlung</dt><dd>{% render 'zahlarten' %}</dd></div>
       <div><dt>Fragen</dt><dd>
         {%- capture wa -%}Hallo Fabio, ich habe eine Frage zu {{ product.title | replace: ' | ', ' ' }}: {% endcapture -%}
-        <a href="{% render 'whatsapp', text: wa %}" rel="noopener">Schreib mir auf WhatsApp</a> oder an <a href="mailto:info@nipponnites.com">info@nipponnites.com</a>. Fabio
+        <a href="{% render 'whatsapp', text: wa %}" rel="noopener">Schreib mir auf WhatsApp</a> oder an <a href="mailto:info@nipponnites.com">info@nipponnites.com</a>
       </dd></div>
     </dl>
   </div>
@@ -187,7 +187,7 @@
 {%- if product.available -%}
 <div class="leiste" id="nn-sticky">
   {%- if product.featured_image -%}<img src="{{ product.featured_image | image_url: width: 120 }}" alt="" width="48" height="48" loading="lazy">{%- endif -%}
-  <div class="leiste__text"><b>{{ product.title | replace: ' | ', ' ' }}</b><span class="preis" data-preis>{% if _f < 1 %}<s>{{ aktuell.price | money }}</s><span class="preis--neu">{{ aktuell.price | times: _f | round | money }}</span>{% else %}{{ aktuell.price | money }}{% endif %}</span></div>
+  <div class="leiste__text"><b>{% render 'titel', product: product %}</b><span class="preis" data-preis>{% if _f < 1 %}<s>{{ aktuell.price | money }}</s><span class="preis--neu">{{ aktuell.price | times: _f | round | money }}</span>{% else %}{{ aktuell.price | money }}{% endif %}</span></div>
   <button type="button" class="knopf knopf--kauf">In den Warenkorb</button>
 </div>
 {%- endif -%}

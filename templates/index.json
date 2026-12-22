@@ -17,7 +17,7 @@
     "produkte": {
       "type": "produkt-reihe",
       "settings": {
-        "titel": "Neu dazugekommen",
+        "titel": "Neu im Shop",
         "produkte": [
           "wheelhead-niko-light",
           "wheelhead-niko-premium",
@@ -36,13 +36,13 @@
         "stoff": "shopify://shop_images/custom-hoodie-767.jpg",
         "stoff_alt": "Custom Hoodie mit gezeichnetem Toyota Corolla auf dem Rücken",
         "titel": "Dein Auto auf dem Rücken",
-        "text": "Links der Corolla eines Kunden, daneben sein Hoodie. Du schickst mir Fotos, ich zeichne deinen Wagen von Hand. Gedruckt wird erst, wenn dir die Zeichnung gefällt."
+        "text": "Der Corolla eines Kunden und sein Hoodie dazu. Du schickst mir Fotos, ich zeichne deinen Wagen von Hand. Gedruckt wird erst, wenn dir die Zeichnung gefällt."
       }
     },
     "fotos": {
       "type": "fotos",
       "settings": {
-        "titel": "So sehen die Sachen getragen aus"
+        "titel": "Getragen an Treffen"
       },
       "blocks": {
         "f1": {
@@ -74,7 +74,7 @@
           "settings": {
             "bild": "shopify://shop_images/IMG_3573.jpg",
             "alt": "Mann in schwarzem Custom Hoodie mit Celica vor einem Nissan GT-R in einer Tiefgarage",
-            "text": "Celica auf dem Hoodie, GT-R davor."
+            "text": "Celica auf dem Hoodie, dahinter ein GT-R."
           }
         }
       },
@@ -99,8 +99,6 @@
     "fabio": {
       "type": "person",
       "settings": {
-        "bild": "shopify://shop_images/Celica-27.jpg",
-        "alt": "Fabio Berta, Gründer von Nippon Nites",
         "titel": "Wer hier verkauft",
         "text": "<p>Ich bin Fabio. Mein Vater ist Mechaniker, ich fahre eine Celica T18 von 1992. Nippon Nites habe ich 2024 gegründet.</p><p>Wenn mit deiner Bestellung etwas nicht stimmt, schreibst du direkt mir.</p>",
         "unterschrift": "shopify://shop_images/Unbenanntes_Projekt_7.png"
