@@ -106,7 +106,7 @@
 
   <div class="kauf">
     <h1>{% render 'titel', product: product, art: true %}</h1>
-    <p class="preis kauf__preis" data-preis>{% if _f < 1 %}<s>{{ aktuell.price | money }}</s><span class="preis--neu">{{ aktuell.price | times: _f | round | money }}</span>{% else %}{{ aktuell.price | money }}{% endif %}</p>
+    <p class="preis kauf__preis" data-preis>{% if _f < 1 %}<s>{{ aktuell.price | money }}</s> <span class="preis--neu">{{ aktuell.price | times: _f | round | money }}</span>{% else %}{{ aktuell.price | money }}{% endif %}</p>
     {% render 'sterne', product: product %}
 
     {%- form 'product', product, id: 'pdp-form', novalidate: 'novalidate', data-rabatt: _f, data-geld: shop.money_format -%}
@@ -187,7 +187,7 @@
 {%- if product.available -%}
 <div class="leiste" id="nn-sticky">
   {%- if product.featured_image -%}<img src="{{ product.featured_image | image_url: width: 120 }}" alt="" width="48" height="48" loading="lazy">{%- endif -%}
-  <div class="leiste__text"><b>{% render 'titel', product: product %}</b><span class="preis" data-preis>{% if _f < 1 %}<s>{{ aktuell.price | money }}</s><span class="preis--neu">{{ aktuell.price | times: _f | round | money }}</span>{% else %}{{ aktuell.price | money }}{% endif %}</span></div>
+  <div class="leiste__text"><b>{% render 'titel', product: product %}</b><span class="preis" data-preis>{% if _f < 1 %}<s>{{ aktuell.price | money }}</s> <span class="preis--neu">{{ aktuell.price | times: _f | round | money }}</span>{% else %}{{ aktuell.price | money }}{% endif %}</span></div>
   <button type="button" class="knopf knopf--kauf">In den Warenkorb</button>
 </div>
 {%- endif -%}

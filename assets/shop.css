@@ -80,8 +80,8 @@ a.hinweis:hover{text-decoration:underline}
 }
 
 /* Produkte */
-.raster{display:grid;grid-template-columns:1fr 1fr;gap:32px 4px}
-@media (min-width:900px){.raster{grid-template-columns:repeat(3,1fr);gap:48px 8px}.raster--vier{grid-template-columns:repeat(4,1fr)}}
+.raster{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 4px}
+@media (min-width:900px){.raster{grid-template-columns:repeat(3,minmax(0,1fr));gap:48px 8px}.raster--vier{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .karte{position:relative}
 .karte__bild{background:var(--beton);aspect-ratio:1/1;display:block;overflow:hidden}
 .karte__bild img,.galerie__bahn img,.galerie__klein img,.paar__stoff img{clip-path:inset(1%)}
@@ -97,7 +97,7 @@ a.hinweis:hover{text-decoration:underline}
 .randlos>.titelzeile{padding-inline:var(--rand)}
 @media (min-width:900px){.randlos{padding-inline:var(--rand)}.randlos>.titelzeile{padding-inline:0}}
 .preis{font-variant-numeric:tabular-nums}
-.preis s{color:var(--grau);margin-right:6px;white-space:nowrap}
+.preis s{color:var(--grau);margin-right:2px;white-space:nowrap}
 .preis--neu{color:var(--rot);font-weight:600;white-space:nowrap}
 .art{color:var(--grau);white-space:nowrap}
 .fest{white-space:nowrap}

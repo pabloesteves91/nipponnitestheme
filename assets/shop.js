@@ -108,7 +108,7 @@
       $('#variant-id').value = v.id;
       form.elements.id.dispatchEvent(new Event('change', { bubbles: true }));
       $('#wahl-fehler').hidden = true;
-      var html = rabatt < 1 ? '<s>' + geld(v.price) + '</s><span class="preis--neu">' + geld(Math.round(v.price * rabatt)) + '</span>' : geld(v.price);
+      var html = rabatt < 1 ? '<s>' + geld(v.price) + '</s> <span class="preis--neu">' + geld(Math.round(v.price * rabatt)) + '</span>' : geld(v.price);
       $$('[data-preis]').forEach(function (p) { p.innerHTML = html; });
       var k = $('#pdp-add'); k.disabled = !v.available; k.textContent = v.available ? 'In den Warenkorb' : 'Ausverkauft';
       if (!ersteRunde && v.featured_image) zuBild(v.featured_image.position - 1);

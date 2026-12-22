@@ -10,7 +10,7 @@
           <span>{{ item.quantity }}</span>
           <button type="button" data-menge="{{ item.quantity | plus: 1 }}" data-art="mehr" data-key="{{ item.key }}" aria-label="{{ item.product.title | escape }}: eins mehr">+</button>
         </div>
-        <p class="preis">{% if item.final_line_price < item.original_line_price %}<s>{{ item.original_line_price | money }}</s><span class="preis--neu">{{ item.final_line_price | money }}</span>{% else %}{{ item.final_line_price | money }}{% endif %}</p>
+        <p class="preis">{% if item.final_line_price < item.original_line_price %}<s>{{ item.original_line_price | money }}</s> <span class="preis--neu">{{ item.final_line_price | money }}</span>{% else %}{{ item.final_line_price | money }}{% endif %}</p>
       </div>
       <button type="button" class="zu" style="padding:0" data-menge="0" data-art="weg" data-key="{{ item.key }}" aria-label="{{ item.product.title | escape }} entfernen">Entfernen</button>
     </div>
