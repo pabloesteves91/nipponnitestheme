@@ -1,35 +1,28 @@
-{%- if section.settings.show and section.settings.ticker_text != blank -%}
-  {%- assign _bar_text = section.settings.ticker_text -%}
-  {%- if section.settings.scroll -%}
-    <div class="nn-bar nn-bar--scroll" style="--nn-bar-speed: {{ section.settings.speed }}s;" role="region" aria-label="Hinweis">
-      {%- if section.settings.link != blank -%}<a href="{{ section.settings.link }}">{%- endif -%}
-      <div class="nn-bar__track" aria-hidden="true">
-        {%- for i in (1..8) -%}<span>{{ _bar_text }}</span>{%- endfor -%}
-      </div>
-      <span class="nn-wl__label" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);">{{ _bar_text }}</span>
-      {%- if section.settings.link != blank -%}</a>{%- endif -%}
-    </div>
-  {%- else -%}
-    <div class="nn-bar" role="region" aria-label="Hinweis">
-      {%- if section.settings.link != blank -%}
-        <a class="nn-bar__inner" href="{{ section.settings.link }}">{{ _bar_text }}</a>
-      {%- else -%}
-        <div class="nn-bar__inner">{{ _bar_text }}</div>
-      {%- endif -%}
-    </div>
-  {%- endif -%}
-{%- endif -%}
+{% if section.settings.show %}
+<div style="background:#e00000;overflow:hidden;white-space:nowrap;height:2rem;display:flex;align-items:center;">
+  <div class="nn-ticker-track" style="display:inline-flex;align-items:center;gap:0;animation:nn-ticker {{ section.settings.speed }}s linear infinite;">
+    {%- assign text = section.settings.ticker_text | default: 'Aktuelle Aktion — Jetzt entdecken' -%}
+    {%- for i in (1..6) -%}
+      <span style="font-family:'Space Grotesk',sans-serif;font-size:0.6875rem;font-weight:900;text-transform:uppercase;letter-spacing:0.15em;color:#fff;padding:0 3rem;">{{ text }}</span>
+    {%- endfor -%}
+  </div>
+</div>
+<style>
+@keyframes nn-ticker {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+</style>
+{% endif %}
 
 {% schema %}
 {
-  "name": "Hinweisleiste",
+  "name": "Ticker Bar",
   "settings": [
-    { "type": "checkbox", "id": "show", "label": "Anzeigen", "default": true },
-    { "type": "text", "id": "ticker_text", "label": "Text", "default": "Lieferung in 10–20 Werktagen · TWINT, PayPal & Karte" },
-    { "type": "url", "id": "link", "label": "Link (optional)" },
-    { "type": "checkbox", "id": "scroll", "label": "Als Lauftext anzeigen", "default": false },
-    { "type": "range", "id": "speed", "label": "Lauftext-Geschwindigkeit (s)", "min": 8, "max": 40, "step": 2, "default": 20 }
+    { "type": "checkbox", "id": "show",        "label": "Anzeigen",           "default": true },
+    { "type": "text",     "id": "ticker_text", "label": "Text (Lauftext)",    "default": "Aktuelle Aktion — Jetzt entdecken" },
+    { "type": "range",    "id": "speed",       "label": "Geschwindigkeit (s)","min": 8, "max": 40, "step": 2, "default": 20 }
   ],
-  "presets": [{ "name": "Hinweisleiste" }]
+  "presets": [{ "name": "Ticker Bar" }]
 }
 {% endschema %}

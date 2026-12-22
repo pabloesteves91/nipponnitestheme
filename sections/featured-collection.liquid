@@ -1,35 +1,75 @@
-{%- assign coll = collections[section.settings.collection] -%}
-{%- if coll == blank -%}{%- assign coll = collections.all -%}{%- endif -%}
-<section class="nn-section">
-  <div class="nn-wrap">
-    <div class="nn-head">
-      <div>
-        {%- if section.settings.eyebrow != blank -%}<p class="nn-label">{{ section.settings.eyebrow }}</p>{%- endif -%}
-        <h2 class="nn-display nn-h2">{{ section.settings.title | default: coll.title }}</h2>
+{% assign coll = collections[section.settings.collection] %}
+<section class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+  <div class="flex items-end justify-between mb-12">
+    <div>
+      <p class="font-display text-primary text-sm font-bold uppercase tracking-[0.3em] mb-2">{{ section.settings.eyebrow | default: 'Featured' }}</p>
+      <h2 class="font-display font-black text-4xl md:text-5xl text-white">{{ section.settings.title | default: coll.title }}</h2>
+    </div>
+    <a href="{% if coll != blank %}{{ coll.url }}{% else %}/pages/shop{% endif %}" class="btn-outline hidden md:inline-flex">Alle ansehen</a>
+  </div>
+  <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-6 gap-y-12">
+    {% assign products = coll.products | default: collections.all.products %}
+    {% for product in products limit: section.settings.products_to_show %}
+      <div class="group relative">
+        <div class="aspect-[3/4] overflow-hidden bg-surface-container-low mb-5 relative">
+          <a href="{{ product.url }}" class="block w-full h-full">
+            {% if product.featured_image %}
+              <img src="{{ product.featured_image | img_url: '600x800', crop: 'center' }}" alt="{{ product.featured_image.alt | default: product.title | escape }}" loading="lazy" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+            {% else %}
+              <div class="w-full h-full bg-surface-container-high flex items-center justify-center text-white/20 font-headline text-xs uppercase tracking-widest">No image</div>
+            {% endif %}
+          </a>
+          {% if product.compare_at_price > product.price %}
+            <div class="absolute top-3 left-3">
+              <span class="bg-primary text-on-primary-fixed px-3 py-1 text-[10px] font-black uppercase tracking-widest">Sale</span>
+            </div>
+          {% endif %}
+        </div>
+        <div class="space-y-1">
+          {% if product.type != blank %}
+            <p class="font-label text-[10px] tracking-[0.2em] uppercase text-primary">{{ product.type }}</p>
+          {% endif %}
+          <h3 class="font-headline font-bold text-base uppercase leading-tight group-hover:text-primary transition-colors">
+            <a href="{{ product.url }}">{{ product.title }}</a>
+          </h3>
+          {%- assign _factor = 1 -%}{%- if product.handle == 'custom-hoodie-t-shirt' or product.handle == 'custom-t-shirt' -%}{%- assign _factor = 0.8 -%}{%- endif -%}{%- if product.handle == 'wheelhead-niko-light' or product.handle == 'wheelhead-niko-premium' -%}{%- assign _factor = 0.85 -%}{%- endif -%}
+          {%- if _factor != 1 -%}
+            {%- assign _disc = product.price | times: _factor | round -%}
+            {%- assign _pct = 1 | minus: _factor | times: 100 | round -%}
+            <div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;padding-top:2px;">
+              <span class="font-headline font-bold text-sm text-white">{{ _disc | money }}</span>
+              <s style="color:rgba(255,255,255,0.35);font-size:12px;font-weight:400;">{{ product.price | money }}</s>
+              <span style="background:#ffb4a9;color:#410000;font-family:'Space Grotesk',sans-serif;font-size:10px;font-weight:700;letter-spacing:0.05em;padding:2px 6px;line-height:1.3;">−{{ _pct }}%</span>
+            </div>
+          {%- else -%}
+            <p class="font-body text-sm text-on-surface/70" style="padding-top:2px;">{{ product.price | money }}</p>
+          {%- endif -%}
+          {%- assign _count = product.metafields.reviews.rating_count | default: 0 | plus: 0 -%}
+          {%- if _count > 0 -%}
+            {%- assign _rating = product.metafields.reviews.rating.value | default: 0 | times: 1.0 -%}
+            {%- assign _full = _rating | floor -%}
+            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin-top:6px;margin-bottom:2px;">
+              <span style="white-space:nowrap;">{%- for i in (1..5) -%}{%- if i <= _full -%}<span style="color:#ffb4a9;font-size:13px;line-height:1;">★</span>{%- else -%}<span style="color:#ffb4a9;font-size:13px;line-height:1;opacity:0.25;">★</span>{%- endif -%}{%- endfor -%}</span>
+              <span style="color:rgba(255,255,255,0.3);font-size:10px;font-family:'Space Grotesk',sans-serif;text-transform:uppercase;letter-spacing:0.1em;white-space:nowrap;">{{ _count }} {% if _count == 1 %}Bewertung{% else %}Bewertungen{% endif %}</span>
+            </div>
+          {%- endif -%}
+          {% if product.variants.size == 1 %}
+            <form action="/cart/add" method="post" class="pt-3">
+              <input type="hidden" name="id" value="{{ product.variants.first.id }}">
+              <button type="submit" class="w-full py-3 bg-surface-container-highest border border-outline-variant hover:bg-primary hover:text-on-primary-fixed font-headline uppercase text-xs tracking-[0.2em] transition-all active:scale-[0.98]">
+                In den Warenkorb
+              </button>
+            </form>
+          {% else %}
+            <a href="{{ product.url }}" class="block w-full py-3 mt-3 bg-surface-container-highest border border-outline-variant hover:bg-primary hover:text-on-primary-fixed font-headline uppercase text-xs tracking-[0.2em] text-center transition-all">
+              Optionen wählen
+            </a>
+          {% endif %}
+        </div>
       </div>
-      <a class="nn-link" href="{% if section.settings.collection != blank %}{{ coll.url }}{% else %}/pages/shop{% endif %}">Alle ansehen</a>
-    </div>
-    <div class="nn-grid nn-grid--4">
-      {%- assign _list = coll.products -%}
-      {%- if section.settings.collection == blank -%}{%- assign _list = collections.all.products | sort: 'created_at' | reverse -%}{%- endif -%}
-      {%- for product in _list limit: section.settings.products_to_show -%}
-        {%- render 'product-card', product: product -%}
-      {%- else -%}
-        <p class="nn-muted">Noch keine Produkte in dieser Kollektion.</p>
-      {%- endfor -%}
-    </div>
+    {% else %}
+      <p class="col-span-full text-white/40 text-center py-12 font-headline uppercase tracking-widest">Keine Produkte gefunden.</p>
+    {% endfor %}
   </div>
 </section>
-
-{% schema %}
-{
-  "name": "Produktraster",
-  "settings": [
-    { "type": "text", "id": "eyebrow", "label": "Kleiner Titel", "default": "Shop" },
-    { "type": "text", "id": "title", "label": "Titel", "default": "Neu im Shop" },
-    { "type": "collection", "id": "collection", "label": "Kollektion (leer = alle Produkte)" },
-    { "type": "range", "id": "products_to_show", "label": "Anzahl Produkte", "min": 4, "max": 12, "step": 4, "default": 8 }
-  ],
-  "presets": [{ "name": "Produktraster" }]
-}
-{% endschema %}
+{% schema %}{"name":"Featured Collection","settings":[{"type":"text","id":"eyebrow","label":"Eyebrow text","default":"Featured"},{"type":"text","id":"title","label":"Section title","default":"Shop the Drop"},{"type":"collection","id":"collection","label":"Collection"},{"type":"range","id":"products_to_show","label":"Products to show","min":4,"max":12,"step":4,"default":8}],"presets":[{"name":"Featured Collection"}]}{% endschema %}

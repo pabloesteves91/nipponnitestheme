@@ -1,0 +1,6 @@
+{%- comment -%} Einzige Stelle für Rabatt-Faktoren. Muss zu den automatischen Rabatten in Shopify passen. {%- endcomment -%}
+{%- case handle -%}
+  {%- when 'custom-hoodie-t-shirt', 'custom-t-shirt' -%}0.8
+  {%- when 'wheelhead-niko-light', 'wheelhead-niko-premium' -%}0.85
+  {%- else -%}1
+{%- endcase -%}

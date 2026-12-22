@@ -1,0 +1,9 @@
+{%- comment -%} Versandkosten Schweiz in CHF, gemessen im Warenkorb am 22.12.2026. Beträge: Theme-Einstellungen > Versandkosten.
+shortcut: neue Produkte zählen als T-Shirt, bis Typ oder Anbieter hier passt {%- endcomment -%}
+{%- if product.type == 'Custom' -%}{{ settings.versand_custom }}
+{%- elsif product.type == 'Accessoire' -%}{{ settings.versand_duftbaum }}
+{%- elsif product.type == 'Bundle' -%}{{ settings.versand_bundle }}
+{%- elsif product.type == 'Hoodie' -%}{{ settings.versand_hoodie }}
+{%- elsif product.vendor == 'PODpartner' -%}{{ settings.versand_schwer }}
+{%- else -%}{{ settings.versand_shirt }}
+{%- endif -%}

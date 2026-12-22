@@ -1,0 +1,9 @@
+{%- capture _b -%}{%- render 'versand-betrag', product: product -%}{%- endcapture -%}
+{%- assign _b = _b | strip | times: 100 | round | money_without_currency -%}
+{%- if product.type == 'Custom' or product.type == 'Accessoire' -%}
+  CHF {{ _b }}. Dieses Teil verschicke ich nur in die Schweiz.
+{%- elsif localization.country.iso_code == 'CH' -%}
+  ca. CHF {{ _b }} in die Schweiz. Bei mehreren Teilen kann es mehr werden.
+{%- else -%}
+  Je nach Land verschieden. Du siehst den Betrag in der Kasse, bevor du zahlst.
+{%- endif -%}
