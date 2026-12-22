@@ -1,0 +1,10 @@
+{%- assign s = section.settings -%}
+<section class="block warte">
+  {%- if s.bild != blank -%}{{ s.bild | image_url: width: 1400 | image_tag: widths: '400,800,1400', sizes: '(min-width: 900px) 50vw, 100vw', loading: 'lazy', alt: s.alt }}{%- endif -%}
+  <div class="warte__text"><h2>{{ s.titel }}</h2><p>{{ s.text }}</p><div class="aktionen"><a class="knopf" href="{{ s.link }}">{{ s.knopf }}</a></div></div>
+</section>
+{% schema %}
+{ "name": "Warteliste-Banner", "settings": [
+  { "type": "image_picker", "id": "bild", "label": "Bild" }, { "type": "text", "id": "alt", "label": "Bildbeschreibung" }, { "type": "text", "id": "titel", "label": "Titel" }, { "type": "textarea", "id": "text", "label": "Text" }, { "type": "text", "id": "knopf", "label": "Knopf" }, { "type": "url", "id": "link", "label": "Link" }
+], "presets": [{ "name": "Warteliste-Banner" }] }
+{% endschema %}

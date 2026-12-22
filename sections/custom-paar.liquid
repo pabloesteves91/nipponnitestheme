@@ -1,0 +1,20 @@
+{%- assign s = section.settings -%}
+{%- assign p = all_products['custom-t-shirt'] -%}
+{%- capture _f -%}{%- render 'rabatt', handle: p.handle -%}{%- endcapture -%}{%- assign _f = _f | strip | times: 1.0 -%}
+<section class="block"><div class="paar">
+  <div class="paar__auto">{%- if s.foto != blank -%}{{ s.foto | image_url: width: 1800 | image_tag: widths: '400,800,1200,1800', sizes: '(min-width: 900px) 60vw, 100vw', loading: 'lazy', alt: s.foto_alt }}{%- endif -%}</div>
+  <div class="paar__stoff">{%- if s.stoff != blank -%}{{ s.stoff | image_url: width: 1200 | image_tag: widths: '400,800,1200', sizes: '(min-width: 900px) 40vw, 100vw', loading: 'lazy', alt: s.stoff_alt }}{%- endif -%}</div>
+  <div class="paar__text">
+    <h2>{{ s.titel }}</h2>
+    <div><p>{{ s.text }}</p>
+      <div class="aktionen"><a class="knopf" href="/collections/custom">So läuft Custom ab</a><span class="preis">ab {{ p.price_min | times: _f | round | money }}</span></div>
+    </div>
+  </div>
+</div></section>
+{% schema %}
+{ "name": "Custom mit Foto", "settings": [
+  { "type": "image_picker", "id": "foto", "label": "Foto mit Auto" }, { "type": "text", "id": "foto_alt", "label": "Bildbeschreibung" },
+  { "type": "image_picker", "id": "stoff", "label": "Hoodie oder Shirt" }, { "type": "text", "id": "stoff_alt", "label": "Bildbeschreibung" },
+  { "type": "text", "id": "titel", "label": "Titel" }, { "type": "textarea", "id": "text", "label": "Text" }
+], "presets": [{ "name": "Custom mit Foto" }] }
+{% endschema %}

@@ -1,0 +1,13 @@
+<section class="block">
+  <div class="breite"><div class="titelzeile"><h2>{{ section.settings.titel }}</h2></div></div>
+  <ul class="fotos" tabindex="0" aria-label="{{ section.settings.titel | escape }}">
+    {%- for block in section.blocks -%}<li {{ block.shopify_attributes }}><figure>
+      {%- if block.settings.bild != blank -%}{{ block.settings.bild | image_url: width: 1000 | image_tag: widths: '320,480,700,1000', sizes: '(min-width: 900px) 25vw, 76vw', loading: 'lazy', alt: block.settings.alt }}{%- endif -%}
+      <figcaption>{{ block.settings.text }}</figcaption></figure></li>{%- endfor -%}
+  </ul>
+</section>
+{% schema %}
+{ "name": "Fotos", "settings": [ { "type": "text", "id": "titel", "label": "Titel" } ],
+  "blocks": [ { "type": "foto", "name": "Foto", "settings": [ { "type": "image_picker", "id": "bild", "label": "Bild" }, { "type": "text", "id": "alt", "label": "Bildbeschreibung" }, { "type": "text", "id": "text", "label": "Bildunterschrift" } ] } ],
+  "presets": [{ "name": "Fotos" }] }
+{% endschema %}

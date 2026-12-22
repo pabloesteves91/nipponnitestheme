@@ -1,0 +1,7 @@
+<section class="block breite randlos">
+  <div class="titelzeile"><h2>{{ section.settings.titel }}</h2><a class="link" href="/pages/shop">Alle Produkte</a></div>
+  <ul class="raster">{%- for p in section.settings.produkte -%}{% render 'product-card', product: p %}{%- endfor -%}</ul>
+</section>
+{% schema %}
+{ "name": "Produkte", "settings": [ { "type": "text", "id": "titel", "label": "Titel" }, { "type": "product_list", "id": "produkte", "label": "Produkte", "limit": 12 } ], "presets": [{ "name": "Produkte" }] }
+{% endschema %}

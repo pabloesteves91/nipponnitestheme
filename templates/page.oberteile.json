@@ -1,20 +1,10 @@
-/*
- * ------------------------------------------------------------
- * IMPORTANT: The contents of this file are auto-generated.
- *
- * This file may be updated by the Shopify admin theme editor
- * or related systems. Please exercise caution as any changes
- * made to this file may be overwritten.
- * ------------------------------------------------------------
- */
 {
   "sections": {
     "main": {
       "type": "page-oberteile",
       "settings": {
-        "title": "Shop",
-        "subtitle": "Hoodies, T-Shirts, Caps und Accessoires",
-        "collection_handle": ""
+        "title": "JDM Hoodies, T-Shirts und Caps",
+        "subtitle": "Alle Motive sind von Hand gezeichnet. Gedruckt und gestickt wird, wenn du bestellst."
       }
     }
   },

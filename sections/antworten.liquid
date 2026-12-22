@@ -1,0 +1,9 @@
+<section class="block breite">
+  <div class="titelzeile"><h2>{{ section.settings.titel }}</h2><a class="link" href="/pages/faq">Alle Fragen</a></div>
+  <div class="antworten">{%- for block in section.blocks -%}<div {{ block.shopify_attributes }}><h3>{{ block.settings.frage }}</h3>{{ block.settings.antwort }}</div>{%- endfor -%}</div>
+</section>
+{% schema %}
+{ "name": "Fragen offen", "settings": [ { "type": "text", "id": "titel", "label": "Titel" } ],
+  "blocks": [ { "type": "frage", "name": "Frage", "settings": [ { "type": "text", "id": "frage", "label": "Frage" }, { "type": "richtext", "id": "antwort", "label": "Antwort" } ] } ],
+  "presets": [{ "name": "Fragen offen" }] }
+{% endschema %}

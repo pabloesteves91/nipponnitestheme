@@ -1,58 +1,17 @@
-/*
- * ------------------------------------------------------------
- * IMPORTANT: The contents of this file are auto-generated.
- *
- * This file may be updated by the Shopify admin theme editor
- * or related systems. Please exercise caution as any changes
- * made to this file may be overwritten.
- * ------------------------------------------------------------
- */
 {
   "sections": {
     "main": {
       "type": "waitlist",
-      "blocks": {
-        "p1": {
-          "type": "point",
-          "settings": {
-            "icon": "notifications_active",
-            "text": "Als Erste:r erfahren, wann das Plüschrad verfügbar ist"
-          }
-        },
-        "p2": {
-          "type": "point",
-          "settings": {
-            "icon": "mail",
-            "text": "Nur Infos zu NIKO, kein Spam"
-          }
-        },
-        "p3": {
-          "type": "point",
-          "settings": {
-            "icon": "logout",
-            "text": "Abmelden jederzeit mit einem Klick"
-          }
-        }
-      },
-      "block_order": [
-        "p1",
-        "p2",
-        "p3"
-      ],
       "settings": {
         "image": "shopify://shop_images/NIKO_Klein.png",
-        "image_position": "right",
-        "badge": "Bald verfügbar",
-        "eyebrow": "Waitlist",
-        "title_line1": "NIKO - Wheelhead Plush",
-        "title_outline": "kommt",
-        "text": "<p>Unser Maskottchen als Plüsch. Fürs Auto, fürs Zimmer oder als Geschenk für deine Liebsten.</p><p>Trag dich ein und wir sagen dir als Erstes Bescheid, sobald es verfügbar ist.</p>",
+        "titel": "Niko kommt als Plüsch",
+        "text": "<p>Unser Maskottchen, eine Felge mit Gesicht. Fürs Auto, fürs Zimmer oder zum Verschenken.</p><p>Preis und Datum stehen noch nicht fest. Trag dich ein, dann schreibe ich dir, sobald es ihn gibt.</p>",
         "tag": "waitlist-plueschrad",
-        "button_label": "Auf die Waitlist",
-        "consent_text": "Ja, benachrichtigt mich per E-Mail, sobald NIKO verfügbar ist. Abmelden jederzeit möglich.",
+        "button_label": "Auf die Warteliste",
+        "consent_text": "Ja, schreib mir eine E-Mail, sobald Niko verfügbar ist. Abmelden geht jederzeit.",
         "note": "",
-        "success_title": "Du bist auf der Liste!",
-        "success_text": "Wir melden uns per E-Mail, sobald NIKO gelanded ist."
+        "success_title": "Du bist auf der Liste.",
+        "success_text": "Ich schreibe dir, sobald es Niko gibt."
       }
     }
   },

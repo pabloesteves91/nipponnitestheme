@@ -1,12 +1,3 @@
-/*
- * ------------------------------------------------------------
- * IMPORTANT: The contents of this file are auto-generated.
- *
- * This file may be updated by the Shopify admin theme editor
- * or related systems. Please exercise caution as any changes
- * made to this file may be overwritten.
- * ------------------------------------------------------------
- */
 {
   "sections": {
     "main": {
@@ -15,102 +6,116 @@
         "group_1": {
           "type": "group",
           "settings": {
-            "title": "Bestellungen & Versand"
+            "title": "Bestellung und Versand"
           }
         },
         "q_1": {
           "type": "question",
           "settings": {
             "question": "Wie lange dauert die Lieferung?",
-            "answer": "<p>Alle Teile werden nach deiner Bestellung für dich produziert. Die Lieferung dauert 10–20 Werktage, inklusive Produktion und Versand. So sparen wir Lagerkosten und bleiben transparent.</p><p>Custom-Designs brauchen zusätzlich 1–2 Wochen für die Illustration und die Abstimmung mit dir. Dafür bekommst du etwas Einzigartiges.</p>"
+            "answer": "<p>Meistens 10 bis 20 Werktage. Ich habe kein Lager. Jedes Teil wird erst bedruckt oder bestickt, wenn du es bestellst, und manches kommt aus Übersee.</p><p>Bei Custom kommen ein bis zwei Wochen fürs Zeichnen dazu. Auf jeder Produktseite siehst du das voraussichtliche Datum.</p>"
           }
         },
         "q_2": {
           "type": "question",
           "settings": {
-            "question": "Liefert ihr international?",
-            "answer": "<p>Ja, wir liefern weltweit. Rechne mit 10–20 Werktagen, inklusive Produktion und Versand. Die Versandkosten siehst du im Checkout.</p>"
+            "question": "Liefert Nippon Nites auch ins Ausland?",
+            "answer": "<p>Ja, die meisten Sachen gehen weltweit. Custom und Duftbäume verschicke ich nur in die Schweiz. Der Versandpreis hängt vom Land ab und steht in der Kasse, bevor du zahlst. Zoll und Einfuhrgebühren sind nicht drin und können bei der Lieferung dazukommen.</p>"
           }
         },
         "q_3": {
           "type": "question",
           "settings": {
             "question": "Wie verfolge ich meine Bestellung?",
-            "answer": "<p>Nach dem Versand erhältst du automatisch eine E-Mail mit einem Tracking-Link. Bei Fragen schreib uns: <a href=\"mailto:info@nipponnites.com\">info@nipponnites.com</a></p>"
+            "answer": "<p>Nach dem Versand bekommst du eine E-Mail mit dem Link zur Sendungsverfolgung, sofern es für die Sendung eine gibt. Sonst schreib an <a href=\"mailto:info@nipponnites.com\">info@nipponnites.com</a>.</p>"
           }
         },
         "group_2": {
           "type": "group",
           "settings": {
-            "title": "Rückgabe & Umtausch"
+            "title": "Rückgabe"
           }
         },
         "q_4": {
           "type": "question",
           "settings": {
-            "question": "Kann ich zurückgeben oder umtauschen?",
-            "answer": "<p>Standard-Produkte kannst du innerhalb von 14 Tagen zurückgeben oder umtauschen, ungetragen und mit Etikett. Custom-Bestellungen (eigenes Design) sind von der Rückgabe ausgeschlossen, da sie speziell für dich angefertigt werden.</p>"
+            "question": "Kann ich etwas zurückgeben?",
+            "answer": "<p>Ja, innert 14 Tagen nach Erhalt, ungetragen, ungewaschen und in der Originalverpackung. Schreib zuerst an <a href=\"mailto:info@nipponnites.com\">info@nipponnites.com</a>, dann bekommst du die Rücksendeadresse. Den Rückversand zahlst du.</p><p>Custom kann ich nicht zurücknehmen, weil es nur für dich gemacht wird.</p>"
           }
         },
         "q_5": {
           "type": "question",
           "settings": {
-            "question": "Was mache ich bei einem falschen oder beschädigten Artikel?",
-            "answer": "<p>Schreib uns sofort an <a href=\"mailto:info@nipponnites.com\">info@nipponnites.com</a> mit Foto und Bestellnummer. Wir kümmern uns umgehend darum.</p>"
+            "question": "Was mache ich, wenn etwas defekt oder falsch ankommt?",
+            "answer": "<p>Zur Qualität stehe ich. Schick ein Foto und deine Bestellnummer an <a href=\"mailto:info@nipponnites.com\">info@nipponnites.com</a>, dann kümmere ich mich darum.</p>"
           }
         },
         "group_3": {
           "type": "group",
           "settings": {
-            "title": "Custom Bestellungen"
+            "title": "Custom"
           }
         },
         "q_6": {
           "type": "question",
           "settings": {
-            "question": "Wie funktioniert eine Custom-Bestellung?",
-            "answer": "<p>1. Bestelle deinen Custom Hoodie oder dein Custom T-Shirt im Shop. 2. Nach der Bestellung kontaktieren wir dich per E-Mail. 3. Du schickst uns Fotos deines Fahrzeugs und deine Design-Ideen. 4. Wir illustrieren dein Unikat von Hand. 5. Produktion und Versand.</p>"
+            "question": "Wie läuft eine Custom-Bestellung ab?",
+            "answer": "<p>Du bestellst einen <a href=\"/collections/custom\">Custom Hoodie oder ein Custom T-Shirt</a>, danach melde ich mich per E-Mail. Du schickst mir Fotos von deinem Auto und sagst, was dir wichtig ist. Ich zeichne es von Hand und zeige dir die Zeichnung. Gedruckt wird erst, wenn sie dir gefällt.</p>"
           }
         },
         "q_7": {
           "type": "question",
           "settings": {
-            "question": "Kann ich mein eigenes Logo oder Design einsenden?",
-            "answer": "<p>Ja! Schick uns deine Idee, Skizze oder Referenzbilder. Wir setzen sie gemeinsam mit dir in unserem handgezeichneten Stil um.</p>"
+            "question": "Kann ich eine eigene Idee schicken?",
+            "answer": "<p>Ja. Eine Skizze oder ein paar Beispielbilder helfen mir. Logos von Automarken darf ich nicht zeichnen, Modellnamen wie Civic Type R gehen.</p>"
           }
         },
         "q_8": {
           "type": "question",
           "settings": {
-            "question": "Welche Fahrzeuge könnt ihr illustrieren?",
-            "answer": "<p>Jedes Fahrzeug: JDM-Klassiker, europäische Sportwagen, Muscle Cars, Tuning-Projekte. Wenn du es fährst, illustrieren wir es.</p>"
+            "question": "Welche Autos zeichnest du?",
+            "answer": "<p>Jedes. Es muss kein Japaner sein.</p>"
           }
         },
         "group_4": {
           "type": "group",
           "settings": {
-            "title": "Produkt & Material"
+            "title": "Material und Grösse"
           }
         },
         "q_9": {
           "type": "question",
           "settings": {
-            "question": "Aus welchem Material sind eure Hoodies?",
-            "answer": "<p>Wir verwenden 100 % Bio-Baumwolle (450 g/m²): schwer, weich und langlebig. Kein billiges Fleece, sondern echte Qualität, die den Alltag übersteht.</p>"
+            "question": "Aus welchem Material sind die Sachen?",
+            "answer": "<p>Das ist je nach Teil verschieden und steht auf jeder Produktseite unter Material und Schnitt.</p>"
           }
         },
         "q_10": {
           "type": "question",
           "settings": {
-            "question": "Wie pflege ich meinen Hoodie?",
-            "answer": "<p>Auf links gedreht bei max. 30 °C waschen. Nicht in den Trockner. Bei niedriger Temperatur bügeln und Druckbereiche aussparen. So bleibt das Design lange scharf.</p>"
+            "question": "Wie wasche ich die Sachen?",
+            "answer": "<p>Auf links und kalt, höchstens 30 °C. Nicht in den Trockner. Beim Bügeln Druck und Stickerei auslassen.</p>"
           }
         },
         "q_11": {
           "type": "question",
           "settings": {
-            "question": "Wie fällt die Grösse aus?",
-            "answer": "<p>Unsere Hoodies sind bewusst im Oversized-Schnitt gehalten. Im Zweifel eine Grösse grösser wählen für den vollen Streetwear-Look. Die Grössentabelle findest du auf jeder Produktseite.</p>"
+            "question": "Welche Grösse soll ich nehmen?",
+            "answer": "<p>Bei Hoodies und den weiten T-Shirts eine Nummer grösser als sonst. Die Grössentabelle findest du bei jedem Produkt. Wenn du unsicher bist, frag mich vor dem Bestellen.</p>"
+          }
+        },
+        "q_2b": {
+          "type": "question",
+          "settings": {
+            "question": "Was kostet der Versand in die Schweiz?",
+            "answer": "<p>Ca. CHF 8 bis 10 für ein Shirt, einen Hoodie, eine Cap oder eine Beanie, CHF 12 für Custom und CHF 1 für einen Duftbaum. Beim Bundle sind es ca. CHF 18, weil Shirt und Cap einzeln kommen können. Der Betrag steht auf jeder Produktseite.</p>"
+          }
+        },
+        "q_12": {
+          "type": "question",
+          "settings": {
+            "question": "Wie kann ich zahlen?",
+            "answer": "<p>Mit TWINT, Karte oder PayPal.</p>"
           }
         }
       },
@@ -118,7 +123,9 @@
         "group_1",
         "q_1",
         "q_2",
+        "q_2b",
         "q_3",
+        "q_12",
         "group_2",
         "q_4",
         "q_5",
@@ -138,4 +145,3 @@
     "main"
   ]
 }
-

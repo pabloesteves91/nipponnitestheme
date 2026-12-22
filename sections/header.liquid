@@ -1,69 +1,35 @@
-<header class="sticky top-0 z-50 bg-[#131313]/80 backdrop-blur-xl shadow-[0_8px_32px_rgba(0,0,0,0.4)]">
-  <div class="px-6 lg:px-10">
-    <div class="flex items-center justify-between h-20">
-
-      <!-- Logo -->
-      <a href="/" class="flex items-center no-underline shrink-0">
-        {% if section.settings.logo != blank %}
-          <img
-            src="{{ section.settings.logo | img_url: '400x' }}"
-            alt="{{ shop.name }}"
-            class="h-14 w-auto object-contain"
-          >
-        {% else %}
-          <span class="font-headline font-black italic tracking-tighter text-2xl text-primary">{{ shop.name | upcase }}</span>
-        {% endif %}
-      </a>
-
-      <!-- Desktop Nav -->
-      <nav class="hidden md:flex items-center gap-10">
-        {% for link in linklists[section.settings.menu].links %}
-          <a
-            href="{{ link.url }}"
-            class="font-headline font-bold text-sm uppercase tracking-widest text-white/60 hover:text-white transition-colors{% if link.active %} text-white{% endif %}"
-          >{{ link.title }}</a>
-        {% endfor %}
+{%- assign menue = linklists[section.settings.menu].links -%}
+<header class="kopf">
+  <div class="breite kopf__reihe">
+    <a class="kopf__logo" href="/" aria-label="Nippon Nites, zur Startseite">
+      {%- if section.settings.logo != blank -%}<img src="{{ section.settings.logo | image_url: width: 171 }}" alt="Nippon Nites" width="57" height="56">{%- else -%}Nippon Nites{%- endif -%}
+    </a>
+    <nav class="kopf__kurz" aria-label="Kurzmenü">
+      <a class="kopf__link" href="/pages/shop"{% if page.handle == 'shop' %} aria-current="page"{% endif %}>Shop</a><a class="kopf__link" href="/collections/custom"{% if collection.handle == 'custom' %} aria-current="page"{% endif %}>Custom</a>
+    </nav>
+    <nav class="kopf__weit" aria-label="Hauptmenü">
+      {%- for link in menue -%}{%- if link.url != '/' -%}<a class="kopf__link" href="{{ link.url }}"{% if link.active %} aria-current="page"{% endif %}>{{ link.title | replace: 'Brand Story', 'Über Fabio' }}</a>{%- endif -%}{%- endfor -%}
+      <a class="kopf__link" href="/pages/faq">Fragen</a>
+    </nav>
+    <nav class="kopf__weit kopf__rechts" aria-label="Suche und Konto">
+      <a class="kopf__link" href="/search">Suche</a><a class="kopf__link" href="/account">Konto</a>
+    </nav>
+    <details class="menue">
+      <summary>Menü</summary>
+      <nav class="menue__liste" aria-label="Menü">
+        {%- for link in menue -%}{%- if link.url != '/' -%}<a href="{{ link.url }}">{{ link.title | replace: 'Brand Story', 'Über Fabio' }}</a>{%- endif -%}{%- endfor -%}
+        <a href="/pages/faq">Fragen</a><a href="/search">Suche</a><a href="/account">Konto</a>
       </nav>
-
-      <!-- Icons -->
-      <div class="flex items-center gap-5">
-        <a href="/account" class="text-white/60 hover:text-white transition-colors" aria-label="Account">
-          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
-        </a>
-        <a href="/search" class="text-white/60 hover:text-white transition-colors" aria-label="Search">
-          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11A6 6 0 1 1 5 11a6 6 0 0 1 12 0z"/></svg>
-        </a>
-        <button onclick="openCartDrawer()" class="relative text-white/60 hover:text-white transition-colors" aria-label="Cart">
-          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
-          <span data-cart-count class="cart-badge" hidden>0</span>
-        </button>
-        <button id="mobile-menu-btn" class="md:hidden text-white/60 hover:text-white" aria-expanded="false" aria-label="Menu">
-          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
-        </button>
-      </div>
-
-    </div>
+    </details>
+    <a class="kopf__korb" href="/cart" data-oeffne="korb">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M5 8h14l1 13H4L5 8Z"/><path d="M8.5 8V6.5a3.5 3.5 0 0 1 7 0V8"/></svg>
+      <span class="nur-vorlesen">Warenkorb, Anzahl</span><span class="kopf__zahl" data-korbzahl>{{ cart.item_count }}</span>
+    </a>
   </div>
-
-  <!-- Mobile Nav -->
-  <nav id="mobile-nav" class="hidden md:hidden border-t border-white/10 bg-[#131313]">
-    <div class="px-6 py-6 flex flex-col gap-5">
-      {% for link in linklists[section.settings.menu].links %}
-        <a
-          href="{{ link.url }}"
-          class="font-headline font-bold uppercase tracking-widest text-white/60 hover:text-white transition-colors"
-        >{{ link.title }}</a>
-      {% endfor %}
-    </div>
-  </nav>
 </header>
-
 {% schema %}
-{
-  "name": "Header",
-  "settings": [
-    { "type": "image_picker", "id": "logo", "label": "Logo" },
-    { "type": "link_list", "id": "menu", "label": "Navigation", "default": "main-menu" }
-  ]
-}
+{ "name": "Kopfzeile", "settings": [
+  { "type": "image_picker", "id": "logo", "label": "Logo (schwarz)" },
+  { "type": "link_list", "id": "menu", "label": "Menü", "default": "main-menu" }
+] }
 {% endschema %}

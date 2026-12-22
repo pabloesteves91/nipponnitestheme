@@ -1,0 +1,19 @@
+<dialog id="korb" class="korb" aria-labelledby="korb-titel" data-aendern="{{ routes.cart_change_url }}.js">
+  <div class="fenster__kopf"><h2 id="korb-titel">Warenkorb</h2><button type="button" class="zu" data-zu>Schliessen</button></div>
+  <div class="korb__inhalt" data-anzahl="{{ cart.item_count }}">
+    {%- if cart.item_count == 0 -%}
+      <div class="korb__zeilen"><p>Noch nichts drin.</p><div class="aktionen"><a class="knopf" href="/pages/shop">Zum Shop</a></div></div>
+    {%- else -%}
+      <ul class="korb__zeilen">{% render 'korb-zeilen' %}</ul>
+      <div class="korb__fuss">
+        <div class="korb__summe"><span>Zwischensumme</span><span>{{ cart.total_price | money }}</span></div>
+        <p class="leise">Der Versand kommt dazu. Du siehst den Betrag in der Kasse, bevor du zahlst.</p>
+        <a class="knopf knopf--kauf" href="/checkout">Zur Kasse</a>
+        {% render 'zahlarten' %}
+      </div>
+    {%- endif -%}
+  </div>
+</dialog>
+{% schema %}
+{ "name": "Warenkorb-Fenster", "settings": [] }
+{% endschema %}

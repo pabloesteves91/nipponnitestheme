@@ -29,8 +29,8 @@
   {%- comment -%} Rabatt-Faktor (gleiche Logik wie in den Sections; muss zum automatischen Rabatt in Shopify passen) {%- endcomment -%}
   {%- assign _factor = 1 -%}
   {%- if template.name == 'product' -%}
-    {%- if product.handle == 'custom-hoodie-t-shirt' or product.handle == 'custom-t-shirt' -%}{%- assign _factor = 0.8 -%}{%- endif -%}
-    {%- if product.handle == 'wheelhead-niko-light' or product.handle == 'wheelhead-niko-premium' -%}{%- assign _factor = 0.85 -%}{%- endif -%}
+    {%- capture _factor -%}{%- render 'rabatt', handle: product.handle -%}{%- endcapture -%}
+    {%- assign _factor = _factor | strip | times: 1.0 -%}
   {%- endif -%}
   {%- comment -%} Link-Vorschau (WhatsApp, Instagram, Facebook): Produktbild → Kollektionsbild → Share-Bild aus Theme-Einstellungen → Logo {%- endcomment -%}
   {%- assign og_type = 'website' -%}
@@ -161,31 +161,24 @@
   }
   </script>
   {%- endif %}
-  {{ content_for_header }}
-  <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;700;900&family=Inter:wght@400;700&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
-  <style>.material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }</style>
-  {{ 'theme.min.css' | asset_url | stylesheet_tag }}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&display=swap">
+  {{ 'shop.css' | asset_url | stylesheet_tag }}
+  {{ content_for_header }}
 </head>
-<body class="bg-night text-white font-sans antialiased">
+<body>
+  <a class="sprung" href="#MainContent">Zum Inhalt</a>
   {% section 'ticker-bar' %}
-  {% section 'announcement-bar' %}
   {% section 'header' %}
-  <main id="MainContent" class="content-for-layout focus-none" role="main" tabindex="-1">
+  <main id="MainContent" tabindex="-1">
     {{ content_for_layout }}
   </main>
   {% section 'footer' %}
-  {% render 'cart-drawer' %}
-  <ul hidden><li id="a11y-refresh-page-message">{{ 'accessibility.refresh_page' | t }}</li></ul>
-  <script src="{{ 'global.js' | asset_url }}" defer="defer"></script>
-  <button id="scroll-top-btn"
-    aria-label="Nach oben"
-    class="fixed bottom-8 right-6 z-40 md:hidden flex items-center justify-center w-12 h-12 opacity-0 pointer-events-none transition-opacity duration-300"
-    style="background:linear-gradient(to bottom right,#ffb4a9,#fb5a48);"
-    onclick="window.scrollTo({top:0,behavior:'smooth'})">
-    <span class="material-symbols-outlined" style="color:#410000;font-size:22px;">arrow_upward</span>
+  {% section 'cart-drawer' %}
+  <button type="button" class="hoch" id="scroll-top-btn" aria-label="Nach oben">
+    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 17V4M4 10l6-6 6 6"/></svg>
   </button>
+  <script src="{{ 'shop.js' | asset_url }}" defer></script>
 </body>
 </html>

@@ -1,157 +1,161 @@
-/*
- * ------------------------------------------------------------
- * IMPORTANT: The contents of this file are auto-generated.
- *
- * This file may be updated by the Shopify admin theme editor
- * or related systems. Please exercise caution as any changes
- * made to this file may be overwritten.
- * ------------------------------------------------------------
- */
 {
   "sections": {
-    "17829755496dd863a1": {
-      "type": "_blocks",
+    "einstieg": {
+      "type": "einstieg",
+      "settings": {
+        "bild": "shopify://shop_images/Celica-27.jpg",
+        "bild_breit": "shopify://shop_images/IMG_6578.jpg",
+        "bild_alt": "Fabio Berta sitzt auf der Haube seiner orangen Toyota Celica in Winterthur",
+        "titel": "JDM-Streetwear von einem Celica-Fahrer aus Winterthur",
+        "text": "Ich zeichne die Motive selber. Gedruckt wird, wenn du bestellst.",
+        "knopf": "Zum Shop",
+        "link": "/pages/shop",
+        "knopf2": "Dein Auto zeichnen lassen",
+        "link2": "/collections/custom"
+      }
+    },
+    "produkte": {
+      "type": "produkt-reihe",
+      "settings": {
+        "titel": "Neu dazugekommen",
+        "produkte": [
+          "wheelhead-niko-light",
+          "wheelhead-niko-premium",
+          "what-the-drift",
+          "unleash-the-beast",
+          "konnichiwa-mthrfckr-cap",
+          "anti-stock-car-club"
+        ]
+      }
+    },
+    "custom": {
+      "type": "custom-paar",
+      "settings": {
+        "foto": "shopify://shop_images/IMG_0774.jpg",
+        "foto_alt": "Kunde in schwarzem Custom Hoodie vor seinem grünen Toyota Corolla",
+        "stoff": "shopify://shop_images/custom-hoodie-767.jpg",
+        "stoff_alt": "Custom Hoodie mit gezeichnetem Toyota Corolla auf dem Rücken",
+        "titel": "Dein Auto auf dem Rücken",
+        "text": "Links der Corolla eines Kunden, daneben sein Hoodie. Du schickst mir Fotos, ich zeichne deinen Wagen von Hand. Gedruckt wird erst, wenn dir die Zeichnung gefällt."
+      }
+    },
+    "fotos": {
+      "type": "fotos",
+      "settings": {
+        "titel": "So sehen die Sachen getragen aus"
+      },
       "blocks": {
-        "ai_gen_block_ba62584_VNtnKR": {
-          "type": "ai_gen_block_ba62584",
-          "name": "Promo Banner",
+        "f1": {
+          "type": "foto",
           "settings": {
-            "image": "shopify://shop_images/NIKO_BANNER.png",
-            "aspect_ratio": "21/9",
-            "desktop_width_percent": 100,
-            "border_radius": 0,
-            "placeholder_bg_color": "#1b1b1b",
-            "clickable": true,
-            "link": "/pages/waitlist",
-            "link_label": "Auf die Waitlist fürs Plüschrad"
-          },
-          "blocks": {}
+            "bild": "shopify://shop_images/1FABEE4C-38EC-41D3-9371-7A72B5B3C944_1_105_c.jpg",
+            "alt": "Vier Leute in Hoodies und T-Shirts von Nippon Nites bei zwei Autos mit offenen Klappscheinwerfern",
+            "text": "Parkplatz, abends. Vorne links steht meine Celica."
+          }
+        },
+        "f2": {
+          "type": "foto",
+          "settings": {
+            "bild": "shopify://shop_images/IMG_5976.jpg",
+            "alt": "Mann von hinten im weissen Konnichiwa T-Shirt mit passender Cap, dahinter ein driftendes Auto",
+            "text": "Shirt und Cap von Konnichiwa, hinten wird gedriftet."
+          }
+        },
+        "f3": {
+          "type": "foto",
+          "settings": {
+            "bild": "shopify://shop_images/44AFEF77-ADA9-4E4A-8920-307C9272AE3F.jpg",
+            "alt": "Mann von hinten in weissem Custom T-Shirt mit gezeichnetem Corolla",
+            "text": "Ein Custom-Shirt mit Corolla."
+          }
+        },
+        "f4": {
+          "type": "foto",
+          "settings": {
+            "bild": "shopify://shop_images/IMG_3573.jpg",
+            "alt": "Mann in schwarzem Custom Hoodie mit Celica vor einem Nissan GT-R in einer Tiefgarage",
+            "text": "Celica auf dem Hoodie, GT-R davor."
+          }
         }
       },
       "block_order": [
-        "ai_gen_block_ba62584_VNtnKR"
-      ],
-      "settings": {}
+        "f1",
+        "f2",
+        "f3",
+        "f4"
+      ]
     },
-    "hero_product": {
-      "type": "hero-product",
+    "niko": {
+      "type": "warte-banner",
       "settings": {
-        "product": "wheelhead-niko-premium",
-        "product_alt": "wheelhead-niko-light",
-        "badge": "Neu",
-        "eyebrow": "Unser Maskottchen",
-        "headline_line1": "WHEELHEAD",
-        "headline_outline": "NIKO",
-        "text": "Niko ist das Gesicht von Nippon Nites. Als PREMIUM mit komplett gesticktem Rückenmotiv auf 280 g/m² Heavyweight-Baumwolle, oder als LIGHT mit Print.",
-        "price_note": "LIGHT (Print) oder PREMIUM (voll gestickt)",
-        "cta_primary_label": "Jetzt shoppen",
-        "cta_primary_url": "/products/wheelhead-niko-premium",
-        "cta_secondary_label": "Alle Drops",
-        "cta_secondary_url": "/pages/shop"
+        "bild": "shopify://shop_images/NIKO_Klein.png",
+        "alt": "Niko, die Felge mit Gesicht, als Plüschfigur",
+        "titel": "Niko kommt als Plüsch",
+        "text": "Unser Maskottchen, eine Felge mit Gesicht. Trag dich ein, dann schreibe ich dir, sobald es ihn gibt.",
+        "knopf": "Auf die Warteliste",
+        "link": "/pages/waitlist"
       }
     },
-    "trust": {
-      "type": "trust-strip",
+    "fabio": {
+      "type": "person",
+      "settings": {
+        "bild": "shopify://shop_images/Celica-27.jpg",
+        "alt": "Fabio Berta, Gründer von Nippon Nites",
+        "titel": "Wer hier verkauft",
+        "text": "<p>Ich bin Fabio. Mein Vater ist Mechaniker, ich fahre eine Celica T18 von 1992. Nippon Nites habe ich 2024 gegründet.</p><p>Wenn mit deiner Bestellung etwas nicht stimmt, schreibst du direkt mir.</p>",
+        "unterschrift": "shopify://shop_images/Unbenanntes_Projekt_7.png"
+      }
+    },
+    "fragen": {
+      "type": "antworten",
+      "settings": {
+        "titel": "Bevor du bestellst"
+      },
       "blocks": {
-        "t1": {
-          "type": "item",
+        "q1": {
+          "type": "frage",
           "settings": {
-            "icon": "payments",
-            "text": "TWINT, PayPal & Karte"
+            "frage": "Warum dauert die Lieferung 10 bis 20 Werktage?",
+            "antwort": "<p>Weil ich kein Lager habe. Jedes Teil wird erst bedruckt oder bestickt, wenn du es bestellst, und manches kommt aus Übersee. Das braucht Zeit, und das sage ich lieber vorher.</p>"
           }
         },
-        "t2": {
-          "type": "item",
+        "q2": {
+          "type": "frage",
           "settings": {
-            "icon": "undo",
-            "text": "14 Tage Rückgaberecht"
+            "frage": "Was kostet der Versand?",
+            "antwort": "<p>In die Schweiz ca. CHF 8 bis 10 für ein Shirt oder einen Hoodie, CHF 12 für Custom. Der Betrag steht bei jedem Produkt.</p>"
           }
         },
-        "t3": {
-          "type": "item",
+        "q3": {
+          "type": "frage",
           "settings": {
-            "icon": "draw",
-            "text": "Eigene Designs, kein KI"
+            "frage": "Und wenn etwas nicht stimmt?",
+            "antwort": "<p>Zur Qualität stehe ich. Kommt etwas defekt oder falsch an, schick mir ein Foto und die Bestellnummer, dann kümmere ich mich darum.</p>"
           }
         },
-        "t4": {
-          "type": "item",
+        "q4": {
+          "type": "frage",
           "settings": {
-            "icon": "location_on",
-            "text": "Brand aus Winterthur"
+            "frage": "Kann ich es zurückgeben?",
+            "antwort": "<p>Ja, innert 14 Tagen nach Erhalt, ungetragen und ungewaschen. Den Rückversand zahlst du. Custom kann ich nicht zurücknehmen, das passt nur dir.</p>"
           }
         }
       },
       "block_order": [
-        "t1",
-        "t2",
-        "t3",
-        "t4"
-      ],
-      "settings": {}
-    },
-    "hero": {
-      "type": "hero",
-      "disabled": true,
-      "settings": {
-        "bg_image": "shopify://shop_images/Guide-to-Experience-Tokyo-Nightlife-1.jpg",
-        "bg_image_alt": "Tokyo night street",
-        "badge": "",
-        "headline_line1": "BESTELLE DEINEN",
-        "headline_outline": "EIGENEN",
-        "headline_line2": "MERCH",
-        "cta_primary_label": "Dein Merch",
-        "cta_primary_url": "/pages/shop",
-        "cta_secondary_label": "Brand Story",
-        "cta_secondary_url": "/pages/brandstory"
-      }
-    },
-    "featured_duo": {
-      "type": "featured-duo",
-      "settings": {
-        "product1": "what-the-drift",
-        "product2": "custom-t-shirt",
-        "title_line1": "Community",
-        "title_line2": "Favoriten",
-        "description": "Die meistbestellten Teile. Wähle aus verschiedenen Drops oder dein eigenes Custom-Design."
-      }
-    },
-    "collection_grid": {
-      "type": "featured-collection",
-      "settings": {
-        "eyebrow": "Shop",
-        "title": "Alle Drops",
-        "collection": "",
-        "products_to_show": 8
-      }
-    },
-    "brand_intro": {
-      "type": "brand-intro",
-      "settings": {
-        "eyebrow": "Über Nippon Nites",
-        "title_line1": "JDM Merch & Streetwear",
-        "title_outline": "aus Winterthur",
-        "text": "<p>Nippon Nites ist eine JDM-Streetwear-Marke aus Winterthur, 2024 gegründet von Fabio Berta. Wir machen Hoodies, T-Shirts und Accessoires für alle, die Individuelles schätzen.</p><p>Mit unserem <a href=\"/collections/custom\" title=\"Custom Merch\">Custom-Service</a> wird dein eigenes Auto zum Motiv auf Hoodie oder T-Shirt. Alle Teile werden nach deiner Bestellung für dich produziert und in 10–20 Werktagen geliefert.</p>"
-      }
-    },
-    "passion": {
-      "type": "passion-banner",
-      "settings": {
-        "bg_text": "PASSION",
-        "headline_line1": "PASSION IS NOT",
-        "headline_line2": "A CRIME.",
-        "subline": "Street Heritage // 2024"
-      }
+        "q1",
+        "q2",
+        "q3",
+        "q4"
+      ]
     }
   },
   "order": [
-    "17829755496dd863a1",
-    "hero_product",
-    "trust",
-    "hero",
-    "featured_duo",
-    "collection_grid",
-    "brand_intro",
-    "passion"
+    "einstieg",
+    "produkte",
+    "custom",
+    "fotos",
+    "niko",
+    "fabio",
+    "fragen"
   ]
 }

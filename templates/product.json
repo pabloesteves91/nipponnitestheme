@@ -1,7 +1,16 @@
 {
   "sections": {
-    "main": { "type": "main-product", "settings": {} },
-    "cross-sell": { "type": "product-cross-sell", "settings": {} }
+    "main": {
+      "type": "main-product",
+      "settings": {}
+    },
+    "mehr": {
+      "type": "product-cross-sell",
+      "settings": {}
+    }
   },
-  "order": ["main", "cross-sell"]
+  "order": [
+    "main",
+    "mehr"
+  ]
 }

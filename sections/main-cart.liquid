@@ -1,0 +1,15 @@
+<div class="breite schmal" data-korbseite style="margin-inline:auto">
+  <div class="seitenkopf" style="padding-bottom:16px"><h1>Warenkorb</h1></div>
+  {%- if cart.item_count == 0 -%}
+    <p>Noch nichts drin.</p><div class="aktionen"><a class="knopf" href="/pages/shop">Zum Shop</a></div>
+  {%- else -%}
+    <ul>{% render 'korb-zeilen' %}</ul>
+    <div class="korb__summe" style="margin-top:24px"><span>Zwischensumme</span><span>{{ cart.total_price | money }}</span></div>
+    <p class="leise" style="margin:4px 0 16px">Der Versand kommt dazu. Du siehst den Betrag in der Kasse, bevor du zahlst.</p>
+    <a class="knopf knopf--kauf" href="/checkout">Zur Kasse</a>
+    {% render 'zahlarten' %}
+  {%- endif -%}
+</div>
+{% schema %}
+{ "name": "Warenkorb", "settings": [] }
+{% endschema %}

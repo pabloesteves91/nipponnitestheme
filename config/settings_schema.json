@@ -21,5 +21,50 @@
         "info": "Ideal 1200 × 630 px. Wird mittig auf dieses Format zugeschnitten."
       }
     ]
+  },
+  {
+    "name": "Versandkosten",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Beträge in CHF für die Schweiz. Sie stehen auf der Produktseite und in den Google-Daten. Bitte anpassen, wenn sich die Versandprofile ändern."
+      },
+      {
+        "type": "number",
+        "id": "versand_shirt",
+        "label": "T-Shirt, Cap, Beanie",
+        "default": 9
+      },
+      {
+        "type": "number",
+        "id": "versand_schwer",
+        "label": "Niko, The Drift, Unleash",
+        "default": 7.7
+      },
+      {
+        "type": "number",
+        "id": "versand_hoodie",
+        "label": "Hoodie",
+        "default": 9.9
+      },
+      {
+        "type": "number",
+        "id": "versand_bundle",
+        "label": "Bundle",
+        "default": 18
+      },
+      {
+        "type": "number",
+        "id": "versand_custom",
+        "label": "Custom",
+        "default": 12
+      },
+      {
+        "type": "number",
+        "id": "versand_duftbaum",
+        "label": "Duftbaum",
+        "default": 1
+      }
+    ]
   }
 ]

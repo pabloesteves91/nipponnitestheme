@@ -1,51 +1,31 @@
-/*
- * ------------------------------------------------------------
- * IMPORTANT: The contents of this file are auto-generated.
- *
- * This file may be updated by the Shopify admin theme editor
- * or related systems. Please exercise caution as any changes
- * made to this file may be overwritten.
- * ------------------------------------------------------------
- */
 {
   "current": {
     "share_image": "shopify://shop_images/nippon-nites-vorschau.jpg",
-    "color_primary": "#F05241",
-    "color_background": "#131313",
-    "color_card": "#1b1b1b",
-    "color_accent": "#ffb4a9",
     "sections": {
-      "announcement-bar": {
-        "type": "announcement-bar",
+      "ticker-bar": {
+        "type": "ticker-bar",
         "settings": {
-          "show_announcement": false,
-          "announcement_text": "10% Discount: NIPPON10 🇯🇵"
+          "show": true,
+          "ticker_text": "20 % Rabatt auf alle Customs",
+          "link": "/collections/custom"
         }
       },
       "header": {
         "type": "header",
         "settings": {
-          "logo": "shopify://shop_images/logo_nippon.png",
+          "logo": "shopify://shop_images/logo_black.png",
           "menu": "main-menu"
         }
       },
       "footer": {
         "type": "footer",
         "settings": {
-          "tagline": "Premium streetwear for those who run the night.",
-          "footer_menu": "footer",
-          "instagram_url": "https://www.instagram.com/nipponnites/",
-          "tiktok_url": "",
-          "youtube_url": ""
+          "instagram_url": "https://www.instagram.com/nipponnites/"
         }
       },
-      "ticker-bar": {
-        "type": "ticker-bar",
-        "settings": {
-          "show": true,
-          "ticker_text": "20% rabatt auf alle customs",
-          "speed": 20
-        }
+      "cart-drawer": {
+        "type": "cart-drawer",
+        "settings": {}
       }
     },
     "content_for_index": [],
@@ -55,7 +35,13 @@
         "disabled": false,
         "settings": {}
       }
-    }
+    },
+    "versand_shirt": 9.0,
+    "versand_schwer": 7.7,
+    "versand_hoodie": 9.9,
+    "versand_bundle": 18.0,
+    "versand_custom": 12.0,
+    "versand_duftbaum": 1.0
   },
   "presets": {}
 }

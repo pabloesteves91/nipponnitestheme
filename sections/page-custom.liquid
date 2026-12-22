@@ -1,223 +1,27 @@
-<!-- Hero -->
-<section class="relative h-screen flex items-end overflow-hidden pt-20 bg-surface">
-  <div class="absolute inset-0 z-0">
-    {% if section.settings.hero_image != blank %}
-      <img
-        src="{{ section.settings.hero_image | img_url: '2000x' }}"
-        alt="{{ section.settings.hero_image.alt | default: 'Custom Hoodie mit deinem eigenen Auto – Nippon Nites' | escape }}"
-        class="w-full h-full object-cover brightness-50"
-      >
-    {% else %}
-      <div class="w-full h-full bg-surface-container-high"></div>
-    {% endif %}
-    <div class="absolute inset-0 bg-gradient-to-t from-surface via-transparent to-transparent"></div>
-  </div>
-  <div class="relative z-10 w-full px-8 pb-16 md:pb-24 flex flex-col items-start max-w-7xl mx-auto">
-    <span class="font-label text-primary uppercase tracking-[0.4em] mb-4 text-sm">Individualität ohne Kompromisse</span>
-    <h1 class="font-headline text-6xl md:text-9xl font-black uppercase tracking-tighter leading-[0.85] mb-8 max-w-4xl">
-      Bestelle deinen <span style="-webkit-text-stroke: 2px #ffb4a9; color: transparent;">eigenen</span> Merch
-    </h1>
-    <a
-      href="{{ section.settings.cta_url | default: '/pages/shop?filter=custom' }}"
-      class="inline-block bg-gradient-to-r from-primary to-primary-container text-on-primary-fixed font-headline font-bold uppercase py-6 px-12 tracking-wider hover:brightness-110 active:scale-95 transition-all"
-    >
-      GET YOUR OWN
-    </a>
-  </div>
+{%- assign s = section.settings -%}
+{%- assign hoodie = all_products['custom-hoodie-t-shirt'] -%}{%- assign shirt = all_products['custom-t-shirt'] -%}
+<div class="breite seitenkopf"><h1>Dein Auto auf Hoodie oder T-Shirt</h1>
+  <p>Du schickst mir Fotos, ich zeichne deinen Wagen von Hand. Gedruckt wird erst, wenn dir die Zeichnung gefällt.</p></div>
+<div class="paar">
+  <div class="paar__auto">{%- if s.foto != blank -%}{{ s.foto | image_url: width: 1800 | image_tag: widths: '400,800,1200,1800', sizes: '(min-width: 900px) 60vw, 100vw', loading: 'eager', fetchpriority: 'high', alt: 'Kunde in schwarzem Custom Hoodie vor seinem grünen Toyota Corolla' }}{%- endif -%}</div>
+  <div class="paar__stoff">{%- if s.stoff != blank -%}{{ s.stoff | image_url: width: 1200 | image_tag: widths: '400,800,1200', sizes: '(min-width: 900px) 40vw, 100vw', loading: 'lazy', alt: 'Custom Hoodie mit gezeichnetem Toyota Corolla auf dem Rücken' }}{%- endif -%}</div>
+</div>
+<section class="block breite randlos"><div class="titelzeile"><h2>Worauf soll dein Auto?</h2></div>
+  <ul class="raster">{% render 'product-card', product: hoodie %}{% render 'product-card', product: shirt %}</ul>
 </section>
-
-
-<!-- 3-Step Bento Grid -->
-<section class="bg-surface-container-low py-32 px-8">
-  <div class="max-w-7xl mx-auto">
-    <div class="flex flex-col md:flex-row justify-between items-end mb-20 gap-8">
-      <h2 class="font-headline text-5xl md:text-7xl font-black uppercase max-w-2xl leading-[0.9]">
-        Dein Weg zum<br>Unikat.
-      </h2>
-      <div class="text-primary font-headline text-6xl italic opacity-20">01—03</div>
-    </div>
-
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-0">
-
-      <!-- Step 1 -->
-      <div class="bg-surface-container border-r border-surface-variant p-12 flex flex-col min-h-[400px]">
-        <span class="font-headline text-primary text-4xl mb-8">01.</span>
-        <h3 class="font-headline text-2xl uppercase mb-4">Select</h3>
-        <p class="text-on-surface/60 mb-12 flex-grow">Wähle aus Hoodie oder T-Shirt und welche Stickereien.</p>
-        {% if section.settings.step1_image != blank %}
-          <img
-            src="{{ section.settings.step1_image | img_url: '600x' }}"
-            alt="{{ section.settings.step1_image.alt | default: 'Schritt 1: Hoodie oder T-Shirt auswählen' | escape }}"
-            class="w-full grayscale brightness-75"
-          >
-        {% else %}
-          <div class="w-full h-32 bg-surface-container-highest flex items-center justify-center">
-            <span class="material-symbols-outlined text-4xl text-white/20">checkroom</span>
-          </div>
-        {% endif %}
-      </div>
-
-      <!-- Step 2 -->
-      <div class="bg-surface p-12 flex flex-col min-h-[400px]">
-        <span class="font-headline text-primary text-4xl mb-8">02.</span>
-        <h3 class="font-headline text-2xl uppercase mb-4">Choose Design</h3>
-        <p class="text-on-surface/60 mb-12 flex-grow">Schick uns deine Idee per Mail an <a href="mailto:info@nipponnites.com" class="text-primary hover:brightness-110 transition-all">info@nipponnites.com</a>. Wir besprechen es gemeinsam und ich illustriere dein Design von Hand — kein KI, echte Handarbeit.</p>
-        {% if section.settings.step2_image != blank %}
-          <div class="relative overflow-hidden group">
-            <img
-              src="{{ section.settings.step2_image | img_url: '600x' }}"
-              alt="{{ section.settings.step2_image.alt | default: 'Schritt 2: Design für dein Auto abstimmen' | escape }}"
-              class="w-full"
-            >
-            <div class="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity"></div>
-          </div>
-        {% else %}
-          <div class="w-full h-32 bg-surface-container-highest flex items-center justify-center">
-            <span class="material-symbols-outlined text-4xl text-white/20">draw</span>
-          </div>
-        {% endif %}
-      </div>
-
-      <!-- Step 3 -->
-      <div class="bg-surface-container border-l border-surface-variant p-12 flex flex-col min-h-[400px]">
-        <span class="font-headline text-primary text-4xl mb-8">03.</span>
-        <h3 class="font-headline text-2xl uppercase mb-4">Final Order</h3>
-        <p class="text-on-surface/60 mb-12 flex-grow">Wir lassen dein Design prüfen, produzieren dein Einzelstück und senden es direkt zu dir.</p>
-        {% if section.settings.step3_image != blank %}
-          <img
-            src="{{ section.settings.step3_image | img_url: '600x' }}"
-            alt="{{ section.settings.step3_image.alt | default: 'Schritt 3: Produktion und Versand deines Unikats' | escape }}"
-            class="w-full brightness-50"
-          >
-        {% else %}
-          <div class="w-full h-32 bg-surface-container-highest flex items-center justify-center">
-            <span class="material-symbols-outlined text-4xl text-white/20">local_shipping</span>
-          </div>
-        {% endif %}
-      </div>
-
-    </div>
-  </div>
+<section class="block breite schmal" style="margin-inline:auto"><h2 style="margin-bottom:32px">So läuft es ab</h2>
+  <ol class="schritte">
+    <li><div><h3>Du bestellst</h3><p>Hoodie oder T-Shirt, deine Grösse und wenn du willst eine Stickerei am Handgelenk oder Ärmel.</p></div></li>
+    <li><div><h3>Du schickst mir Fotos</h3><p>Ich melde mich per E-Mail. Ein scharfes Foto von schräg vorne reicht meistens. Schreib dazu, was dir wichtig ist: Felgen, Kennzeichen, Hintergrund, Schrift.</p></div></li>
+    <li><div><h3>Ich zeichne</h3><p>Das dauert ein bis zwei Wochen. Du siehst die Zeichnung, bevor etwas gedruckt wird. Eine Änderungsrunde ist im Preis drin.</p></div></li>
+    <li><div><h3>Du sagst Ja, dann wird gedruckt</h3><p>Druck und Versand brauchen noch einmal 10 bis 20 Werktage. Verschickt wird nur in die Schweiz, das kostet CHF {{ settings.versand_custom | times: 100 | round | money_without_currency | replace: '.00', '' }}.</p></div></li>
+  </ol>
 </section>
-
-<!-- Passion Statement -->
-<section class="bg-surface py-32 px-8">
-  <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-20 items-center">
-    <div>
-      {% if section.settings.passion_image != blank %}
-        <img
-          src="{{ section.settings.passion_image | img_url: '1200x' }}"
-          alt="{{ section.settings.passion_image.alt | default: 'JDM-Auto bei Nacht – Passion is not a crime' | escape }}"
-          class="w-full h-auto object-cover grayscale"
-        >
-      {% else %}
-        <div class="aspect-[4/3] bg-surface-container-high"></div>
-      {% endif %}
-    </div>
-    <div class="flex flex-col items-start">
-      <h2 class="font-headline text-5xl font-black uppercase mb-8 leading-tight">Passion is not a crime.</h2>
-      <p class="font-body text-xl text-on-surface/70 mb-12 leading-relaxed">
-        Wir glauben, dass Kleidung mehr ist als nur Stoff. Es ist ein Statement.
-      </p>
-      <div class="flex flex-col gap-6 w-full">
-        <div class="flex items-center gap-4 bg-surface-container-high p-6 hover:bg-surface-variant transition-all">
-          <span class="material-symbols-outlined text-primary text-4xl" style="font-variation-settings:'FILL' 1">local_fire_department</span>
-          <div>
-            <span class="block font-headline uppercase text-sm tracking-widest text-primary mb-1">Unikat Garantie</span>
-            <span class="text-on-surface/60 text-sm">Jedes Design wird nur für dich angefertigt.</span>
-          </div>
-        </div>
-        <div class="flex items-center gap-4 bg-surface-container-high p-6 hover:bg-surface-variant transition-all">
-          <span class="material-symbols-outlined text-primary text-4xl" style="font-variation-settings:'FILL' 1">speed</span>
-          <div>
-            <span class="block font-headline uppercase text-sm tracking-widest text-primary mb-1">Express Production</span>
-            <span class="text-on-surface/60 text-sm">Fertigstellung innerhalb von 10–20 Werktagen.</span>
-          </div>
-        </div>
-        <div class="flex items-center gap-4 bg-surface-container-high p-6 hover:bg-surface-variant transition-all">
-          <span class="material-symbols-outlined text-primary text-4xl" style="font-variation-settings:'FILL' 1">eco</span>
-          <div>
-            <span class="block font-headline uppercase text-sm tracking-widest text-primary mb-1">Bio-Baumwolle</span>
-            <span class="text-on-surface/60 text-sm">100% organisch. Qualität die man spürt.</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
+<section class="block breite schmal text" style="margin-inline:auto"><h2>Was du vorher wissen solltest</h2>
+  <p>Ein Custom-Teil kann ich nicht zurücknehmen, weil es sonst niemandem passt. Darum bekommst du die Zeichnung vorher zu sehen. Ist das Teil defekt, melde dich, dann kümmere ich mich darum.</p>
+  <p>Logos von Automarken darf ich nicht zeichnen. Modellnamen wie Civic Type R gehen. Es muss auch kein Japaner sein, ich zeichne jedes Auto.</p>
+  <div class="aktionen"><a class="knopf" href="{% render 'whatsapp', text: 'Hallo Fabio, ich interessiere mich für ein Custom mit meinem Auto: ' %}" rel="noopener">Frag mich auf WhatsApp</a></div>
 </section>
-
-<!-- Final CTA -->
-<section class="bg-primary py-24 text-center">
-  <div class="max-w-4xl mx-auto px-8">
-    <h2 class="font-headline text-4xl md:text-6xl font-black text-on-primary-fixed uppercase tracking-tighter mb-12">
-      Bereit für deinen Merch?
-    </h2>
-    <a
-      href="{{ section.settings.cta_url | default: '/pages/shop?filter=custom' }}"
-      class="inline-block bg-surface text-primary font-headline font-bold uppercase py-6 px-16 tracking-widest hover:scale-105 active:scale-95 transition-transform shadow-2xl"
-    >
-      GET YOUR OWN
-    </a>
-  </div>
-</section>
-
 {% schema %}
-{
-  "name": "Custom Hoodie Page",
-  "settings": [
-    {
-      "type": "header",
-      "content": "Hero"
-    },
-    {
-      "type": "image_picker",
-      "id": "hero_image",
-      "label": "Hero Hintergrundbild"
-    },
-    {
-      "type": "url",
-      "id": "cta_url",
-      "label": "CTA Link"
-    },
-    {
-      "type": "text",
-      "id": "cta_label",
-      "label": "CTA Button Text",
-      "default": "GET YOUR OWN"
-    },
-{
-      "type": "header",
-      "content": "3-Step Process"
-    },
-    {
-      "type": "image_picker",
-      "id": "step1_image",
-      "label": "Step 1 Bild (Hoodie Auswahl)"
-    },
-    {
-      "type": "image_picker",
-      "id": "step2_image",
-      "label": "Step 2 Bild (Design)"
-    },
-    {
-      "type": "image_picker",
-      "id": "step3_image",
-      "label": "Step 3 Bild (Packaging)"
-    },
-    {
-      "type": "header",
-      "content": "Passion Section"
-    },
-    {
-      "type": "image_picker",
-      "id": "passion_image",
-      "label": "Passion Bild (Model + Car)"
-    }
-  ],
-  "presets": [
-    {
-      "name": "Custom Hoodie Page"
-    }
-  ]
-}
+{ "name": "Custom-Seite", "settings": [ { "type": "image_picker", "id": "foto", "label": "Foto mit Auto" }, { "type": "image_picker", "id": "stoff", "label": "Hoodie oder Shirt" } ], "presets": [{ "name": "Custom-Seite" }] }
 {% endschema %}
