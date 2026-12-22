@@ -73,12 +73,13 @@
     var b = e.target.closest('[data-menge]'); if (!b) return;
     var seite = b.closest('[data-korbseite]'), daten = new FormData();
     daten.append('id', b.dataset.key); daten.append('quantity', b.dataset.menge); daten.append('sections', 'cart-drawer');
+    var platz = $$('[data-art=' + b.dataset.art + ']', korb).indexOf(b); /* der Schlüssel der Zeile kann sich ändern, der Platz nicht */
     b.disabled = true;
     sende(korb.dataset.aendern, daten)
       .then(function (d) {
         if (seite) return location.reload();
         zeigeKorb(d.sections['cart-drawer']);
-        var wieder = $$('[data-menge]', korb).filter(function (x) { return x.dataset.key === b.dataset.key && x.dataset.art === b.dataset.art; })[0];
+        var wieder = $$('[data-art=' + b.dataset.art + ']', korb)[platz];
         (wieder || $('[data-zu]', korb)).focus();
       })
       .catch(function (err) { b.disabled = false; alert(err.message); });

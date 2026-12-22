@@ -11,7 +11,7 @@
           "settings": {
             "bild": "shopify://shop_images/unisex-premium-pullover-hoodie-black-back-6a62280eab028.jpg",
             "alt": "Schwarzer Custom Hoodie mit gezeichnetem grauem Audi RS",
-            "text": "Audi RS auf Hoodie"
+            "text": "Audi RS"
           }
         },
         "z2": {
@@ -19,7 +19,7 @@
           "settings": {
             "bild": "shopify://shop_images/unisex-premium-pullover-hoodie-black-back-6a62286230a37.jpg",
             "alt": "Schwarzer Custom Hoodie mit gezeichnetem blauem Amerikaner und V8-Schriftzug",
-            "text": "Amerikaner mit V8 auf Hoodie"
+            "text": "Amerikaner mit V8"
           }
         },
         "z3": {
@@ -27,7 +27,7 @@
           "settings": {
             "bild": "shopify://shop_images/unisex-garment-dyed-heavyweight-t-shirt-white-back-6a6226e344a58.jpg",
             "alt": "Weisses Custom T-Shirt mit gezeichnetem Honda Civic Type R",
-            "text": "Civic Type R auf T-Shirt"
+            "text": "Civic Type R"
           }
         },
         "z4": {
@@ -35,7 +35,7 @@
           "settings": {
             "bild": "shopify://shop_images/unisex-garment-dyed-heavyweight-t-shirt-white-back-6a6227507c492.jpg",
             "alt": "Weisses Custom T-Shirt mit gezeichnetem Toyota Corolla",
-            "text": "Corolla auf T-Shirt"
+            "text": "Corolla"
           }
         }
       },

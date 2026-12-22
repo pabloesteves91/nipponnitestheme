@@ -1,8 +1,7 @@
 {%- capture _f -%}{%- render 'rabatt', handle: product.handle -%}{%- endcapture -%}
 {%- assign _f = _f | strip | times: 1.0 -%}
-{%- if product.price_varies -%}ab {% endif -%}
 {%- if _f < 1 -%}
-  <s><span class="nur-vorlesen">Statt </span>{{ product.price_min | money }}</s><span class="preis--neu">{{ product.price_min | times: _f | round | money }}</span>
+  <s><span class="nur-vorlesen">Statt </span>{{ product.price_min | money }}</s><span class="preis--neu">{% if product.price_varies %}ab {% endif %}{{ product.price_min | times: _f | round | money }}</span>
 {%- else -%}
-  {{ product.price_min | money }}
+  {% if product.price_varies %}ab {% endif %}{{ product.price_min | money }}
 {%- endif -%}
