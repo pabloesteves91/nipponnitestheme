@@ -206,7 +206,7 @@
 {%- capture ding -%}{%- if art == 'hoodie' -%}Hoodie{%- elsif art == 'oversized' -%}Oversized-Shirt{%- else -%}T-Shirt{%- endif -%}{%- endcapture -%}
 <dialog id="finder" class="fenster" aria-labelledby="ft" data-masse="{{ masse }}" data-art="{{ art }}">
   <div class="fenster__kopf"><h2 id="ft">Welche Grösse passt mir?</h2><button type="button" class="zu" data-zu>Schliessen</button></div>
-  <fieldset class="wahl"><legend class="wahl__zeile">Welche Grösse trägst du sonst bei T-Shirts?</legend>
+  <fieldset class="wahl"><legend class="wahl__zeile">Welche Grösse trägst du sonst bei <span class="fest">T-Shirts?</span></legend>
     <div class="wahl__werte" style="margin-top:12px">{%- assign ueblich = 'XS,S,M,L,XL,2XL,3XL' | split: ',' -%}{%- for g in ueblich -%}<label><input type="radio" name="ueblich" value="{{ g }}"><span>{{ g }}</span></label>{%- endfor -%}</div>
   </fieldset>
   <details class="frage" style="margin-top:16px"><summary>Genauer: mit eigenem {{ ding }} vergleichen</summary>
