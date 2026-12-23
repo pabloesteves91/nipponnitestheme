@@ -1,4 +1,4 @@
-{%- assign anzahl = 0 -%}{%- assign titel = 'Weitere Produkte' -%}{%- case product.collections.first.handle -%}{%- when 'hoodies' -%}{%- assign titel = 'Weitere Hoodies' -%}{%- when 't-shirts' -%}{%- assign titel = 'Weitere T-Shirts' -%}{%- when 'custom' -%}{%- assign titel = 'Dein Auto gibt es auch hier' -%}{%- endcase -%}
+{%- assign anzahl = 0 -%}{%- assign titel = 'Weitere Produkte' -%}{%- case product.collections.first.handle -%}{%- when 'hoodies' -%}{%- assign titel = 'Weitere Hoodies' -%}{%- when 't-shirts' -%}{%- assign titel = 'Weitere T-Shirts' -%}{%- when 'custom' -%}{%- assign titel = 'Custom gibt es auch als' -%}{%- endcase -%}
 {%- capture karten -%}
   {%- for col in product.collections -%}
     {%- for p in col.products limit: 12 -%}

@@ -1,4 +1,4 @@
 {%- assign _n = product.metafields.reviews.rating_count.value | default: 0 | plus: 0 -%}
 {%- if _n > 0 -%}
-  <a class="link kauf__sterne" href="#bewertungen">{{ product.metafields.reviews.rating.value.rating | round: 1 | replace: '.0', '' }} von 5 Sternen, {{ _n }} {% if _n == 1 %}Bewertung{% else %}Bewertungen{% endif %}</a>
+  <a class="link kauf__sterne" href="#bewertungen" data-bewertungen>{{ product.metafields.reviews.rating.value.rating | round: 1 | replace: '.0', '' }} von 5 Sternen, {{ _n }} {% if _n == 1 %}Bewertung{% else %}Bewertungen{% endif %}</a>
 {%- endif -%}

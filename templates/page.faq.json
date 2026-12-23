@@ -60,14 +60,14 @@
           "type": "question",
           "settings": {
             "question": "Wie läuft eine Custom-Bestellung ab?",
-            "answer": "<p>Du bestellst einen <a href=\"/collections/custom\">Custom Hoodie oder ein Custom T-Shirt</a>, danach melde ich mich per E-Mail. Du schickst mir Fotos von deinem Auto und sagst, was dir wichtig ist. Ich zeichne es von Hand und zeige dir die Zeichnung. Gedruckt wird erst, wenn sie dir gefällt.</p>"
+            "answer": "<p>Du bestellst einen <a href=\"/collections/custom\">Custom Hoodie oder ein Custom T-Shirt</a>, danach melde ich mich per E-Mail. Du schickst mir Fotos von deinem Auto oder deine Idee und sagst, was dir wichtig ist. Ich zeichne es von Hand und zeige dir die Zeichnung. Gedruckt wird erst, wenn sie dir gefällt.</p>"
           }
         },
         "q_7": {
           "type": "question",
           "settings": {
             "question": "Kann ich eine eigene Idee schicken?",
-            "answer": "<p>Ja. Eine Skizze oder ein paar Beispielbilder helfen mir. Logos von Automarken darf ich nicht zeichnen, Modellnamen wie Civic Type R gehen.</p>"
+            "answer": "<p>Ja. Eine Skizze oder ein paar Beispielbilder helfen mir. Logos von Automarken darf ich nicht zeichnen, Modellnamen wie Civic Type R und dein eigenes Logo gehen.</p>"
           }
         },
         "q_8": {
@@ -101,14 +101,14 @@
           "type": "question",
           "settings": {
             "question": "Welche Grösse soll ich nehmen?",
-            "answer": "<p>Bei Hoodies und den weiten T-Shirts eine Nummer grösser als sonst. Die Grössentabelle findest du bei jedem Produkt. Wenn du unsicher bist, frag mich vor dem Bestellen.</p>"
+            "answer": "<p>Das steht bei jedem Produkt direkt bei der Grössenwahl. Oversized geschnittene T-Shirts bestellst du in deiner normalen Grösse. Hoodies fallen klein aus, nimm dort eine Nummer grösser. Wenn du unsicher bist, frag mich vor dem Bestellen.</p>"
           }
         },
         "q_2b": {
           "type": "question",
           "settings": {
             "question": "Was kostet der Versand in die Schweiz?",
-            "answer": "<p>Ca. CHF 8 bis 10 für ein Shirt, einen Hoodie, eine Cap oder eine Beanie, CHF 12 für Custom und CHF 1 für einen Duftbaum. Beim Bundle sind es ca. CHF 18, weil Shirt und Cap einzeln kommen können. Der Betrag steht auf jeder Produktseite.</p>"
+            "answer": "<p>Das kommt auf das Teil an. Der Betrag steht auf jeder Produktseite, und in der Kasse siehst du ihn nochmals, bevor du zahlst.</p>"
           }
         },
         "q_12": {
@@ -116,6 +116,13 @@
           "settings": {
             "question": "Wie kann ich zahlen?",
             "answer": "<p>Mit TWINT, Karte oder PayPal.</p>"
+          }
+        },
+        "q_8b": {
+          "type": "question",
+          "settings": {
+            "question": "Machst du auch Customs ohne Auto?",
+            "answer": "<p>Ja, für Vereine, Clubs, Firmen und Teams. Preis und Ablauf sind gleich wie beim Auto. Wenn du mehrere Stück brauchst, <a href=\"/pages/contact\">schreib mir</a>, dann mache ich dir ein Angebot.</p>"
           }
         }
       },
@@ -133,6 +140,7 @@
         "q_6",
         "q_7",
         "q_8",
+        "q_8b",
         "group_4",
         "q_9",
         "q_10",

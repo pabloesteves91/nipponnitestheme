@@ -3,14 +3,15 @@
     "einstieg": {
       "type": "einstieg",
       "settings": {
-        "bild": "shopify://shop_images/Celica-27.jpg",
-        "bild_breit": "shopify://shop_images/IMG_6578.jpg",
-        "bild_alt": "Fabio Berta sitzt auf der Haube seiner orangen Toyota Celica in Winterthur",
-        "titel": "JDM-Streetwear von einem Celica-Fahrer aus Winterthur",
-        "text": "Ich zeichne die Motive selber. Gedruckt wird, wenn du bestellst.",
+        "bild_breit": "shopify://shop_images/NIKO_BANNER.png",
+        "bild": "shopify://shop_images/NIKO_Klein.png",
+        "banner_text": "Niko kommt als Plüsch. Auf die Warteliste",
+        "bild_alt": "Wheelhead Niko als Plüschfigur, voraussichtlich ab Januar 2027",
+        "banner_link": "/pages/waitlist",
+        "titel": "JDM-Streetwear aus Winterthur",
         "knopf": "Zum Shop",
         "link": "/pages/shop",
-        "knopf2": "Dein Auto zeichnen lassen",
+        "knopf2": "Custom ansehen",
         "link2": "/collections/custom"
       }
     },
@@ -36,7 +37,7 @@
         "stoff": "shopify://shop_images/custom-hoodie-767.jpg",
         "stoff_alt": "Custom Hoodie mit gezeichnetem Toyota Corolla auf dem Rücken",
         "titel": "Dein Auto auf dem Rücken",
-        "text": "Der Corolla eines Kunden und sein Hoodie dazu. Du schickst mir Fotos, ich zeichne deinen Wagen von Hand. Gedruckt wird erst, wenn dir die Zeichnung gefällt."
+        "text": "Der Corolla eines Kunden und sein Hoodie dazu. Du schickst mir Fotos, ich zeichne deinen Wagen von Hand. Gedruckt wird erst, wenn dir die Zeichnung gefällt. Ich mache auch Customs für Vereine, Clubs und Firmen."
       }
     },
     "fotos": {
@@ -85,17 +86,6 @@
         "f4"
       ]
     },
-    "niko": {
-      "type": "warte-banner",
-      "settings": {
-        "bild": "shopify://shop_images/NIKO_Klein.png",
-        "alt": "Niko, die Felge mit Gesicht, als Plüschfigur",
-        "titel": "Niko kommt als Plüsch",
-        "text": "Unser Maskottchen, eine Felge mit Gesicht. Er wird gerade produziert und kommt voraussichtlich im Januar 2027. Trag dich ein, dann schreibe ich dir, sobald es ihn gibt.",
-        "knopf": "Auf die Warteliste",
-        "link": "/pages/waitlist"
-      }
-    },
     "fabio": {
       "type": "person",
       "settings": {
@@ -121,7 +111,7 @@
           "type": "frage",
           "settings": {
             "frage": "Was kostet der Versand?",
-            "antwort": "<p>In die Schweiz ca. CHF 8 bis 10 für ein Shirt oder einen Hoodie, CHF 12 für Custom. Der Betrag steht bei jedem Produkt.</p>"
+            "antwort": "<p>Das kommt auf das Teil an. Der Betrag steht auf jeder Produktseite, und in der Kasse siehst du ihn nochmals, bevor du zahlst.</p>"
           }
         },
         "q3": {
@@ -152,7 +142,6 @@
     "produkte",
     "custom",
     "fotos",
-    "niko",
     "fabio",
     "fragen"
   ]

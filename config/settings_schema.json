@@ -39,7 +39,7 @@
         "type": "number",
         "id": "versand_schwer",
         "label": "Niko, The Drift, Unleash",
-        "default": 7.7
+        "default": 7.65
       },
       {
         "type": "number",
@@ -63,7 +63,7 @@
         "type": "number",
         "id": "versand_duftbaum",
         "label": "Duftbaum",
-        "default": 1
+        "default": 1.5
       }
     ]
   }

@@ -1,5 +1,5 @@
 {%- comment -%} Produkttexte dieses Themes. Fehlt ein Produkt, erscheint die Beschreibung aus Shopify. {%- endcomment -%}
-{%- assign stoff = '' -%}{%- assign klein = 'Fällt klein aus. Nimm eine Nummer grösser als sonst.' -%}
+{%- assign stoff = '' -%}
 {%- capture text -%}
 {%- case product.handle -%}
 {%- when 'passion-is-not-a-crime' -%}{%- assign stoff = 'hoodie' -%}
@@ -9,7 +9,7 @@
 {%- when 'alles-eingetragen-1' -%}{%- assign stoff = 'leicht' -%}
 <p>Der gleiche Spruch wie auf dem <a href="/products/alles-eingetragen">Hoodie</a>, als leichtes T-Shirt. Falls bei der Kontrolle jemand fragt: Es steht hinten drauf.</p>
 {%- when 'custom-hoodie-t-shirt', 'custom-t-shirt' -%}{%- assign stoff = 'custom' -%}
-<p>Du bestellst und zahlst, danach melde ich mich per E-Mail. Du schickst mir Fotos von deinem Auto, ich zeichne es von Hand. Hintergrund, Schrift und Farben besprechen wir zusammen.</p>
+<p>Du bestellst und zahlst, danach melde ich mich per E-Mail. Du schickst mir Fotos von deinem Auto oder deine Idee für Verein, Club oder Firma, und ich zeichne es von Hand. Hintergrund, Schrift und Farben besprechen wir zusammen.</p>
 <p>Gedruckt wird erst, wenn dir die Zeichnung gefällt. Weil das Teil nur dir passt, kann ich es nicht zurücknehmen.</p>
 {%- when 'nippon-nites-geschenkgutschein' -%}
 <p>Den Code bekommst du direkt nach dem Kauf per E-Mail. Er gilt fünf Jahre und auch für reduzierte Sachen. Auszahlen in bar geht nicht.</p>
@@ -34,32 +34,32 @@
 {%- when 'konnichiwa-mthrfckrs-bundle' -%}{%- assign stoff = 'bundle' -%}
 <p>Das <a href="/products/konnichiwa-mthrfckrs">T-Shirt</a> und die <a href="/products/konnichiwa-mthrfckr-cap">Cap</a> zusammen, günstiger als einzeln. Die Grösse gilt fürs T-Shirt, die Cap ist verstellbar.</p>
 {%- when 'unleash-the-beast' -%}{%- assign stoff = 'schwer' -%}
-<p>Der Skyline R34 GT-R hat den Spitznamen Godzilla. Darum brüllt hier einer in Pink. Das Monster und unser Logo sind gestickt.</p>
+<p>Der Skyline R34 GT-R hat den Spitznamen Godzilla. Darum brüllt hier einer in Pink. Das Monster und unser Logo sind gestickt. Das Shirt ist schwer (280 g/m²) und oversized geschnitten.</p>
 {%- when 'what-the-drift' -%}{%- assign stoff = 'schwer' -%}
-<p>Was man denkt, wenn der Wagen quer steht. Die weisse Schrift ist gedruckt. DRIFT und der Strich darunter sind gelb gestickt.</p>
+<p>Was man denkt, wenn der Wagen quer steht. Die weisse Schrift ist gedruckt. DRIFT und der Strich darunter sind gelb gestickt. Das Shirt ist schwer (280 g/m²) und oversized geschnitten.</p>
 {%- when 'wheelhead-niko-premium' -%}{%- assign stoff = 'schwer' -%}
-<p>Niko ist eine Felge mit Gesicht und unser Maskottchen. Bei Premium ist er komplett gestickt, auch der Schriftzug darunter und das Logo vorne. Das ist viel Garn und kostet deshalb mehr. Gedruckt gibt es ihn als <a href="/products/wheelhead-niko-light">Light</a>.</p>
+<p>Niko ist eine Felge mit Gesicht und unser Maskottchen. Bei Premium ist er komplett gestickt, auch der Schriftzug darunter und das Logo vorne. Das ist viel Garn und kostet deshalb mehr. Das Shirt ist schwer (280 g/m²) und oversized geschnitten. Gedruckt gibt es ihn als <a href="/products/wheelhead-niko-light">Light</a>.</p>
 {%- when 'wheelhead-niko-light' -%}{%- assign stoff = 'schwer' -%}
-<p>Niko ist eine Felge mit Gesicht und unser Maskottchen. Hinten ist er gross gedruckt, vorne sitzt ein kleines gesticktes Logo. Komplett gestickt gibt es ihn als <a href="/products/wheelhead-niko-premium">Premium</a>.</p>
+<p>Niko ist eine Felge mit Gesicht und unser Maskottchen. Hinten ist er gross gedruckt, vorne sitzt ein kleines gesticktes Logo. Das Shirt ist schwer (280 g/m²) und oversized geschnitten. Komplett gestickt gibt es ihn als <a href="/products/wheelhead-niko-premium">Premium</a>.</p>
 {%- when 'anti-stock-car-club-air-freshener' -%}{%- assign stoff = 'duft' -%}
 <p>Das X vom <a href="/products/anti-stock-car-club">Anti-Stock-Shirt</a> für den Rückspiegel, in fünf Düften. Bestellst du drei, zahlst du zwei.</p>
 {%- else -%}{{ product.description }}
 {%- endcase -%}
 {%- endcapture -%}
-<section class="text"><h2>Beschreibung</h2>{{ text }}</section>
+<details class="frage" open><summary><h2>Beschreibung</h2></summary><div class="text">{{ text }}</div></details>
 {%- if stoff != '' -%}
-<section class="text"><h2>{% case stoff %}{% when 'custom' %}Was im Preis drin ist{% when 'duft' %}Die Düfte{% else %}Material und Schnitt{% endcase %}</h2><ul>
+<details class="frage"><summary><h2>{% case stoff %}{% when 'custom' %}Was im Preis drin ist{% when 'duft' %}Die Düfte{% else %}Material und Schnitt{% endcase %}</h2></summary><div class="text"><ul>
 {%- case stoff -%}
-{%- when 'hoodie' -%}<li>65 % Baumwolle, 35 % Polyester, aussen reine Baumwolle</li><li>Tasche vorne, flache Kordeln</li><li>Rohling aus Pakistan</li><li>{{ klein }}</li>
+{%- when 'hoodie' -%}<li>65 % Baumwolle, 35 % Polyester, aussen reine Baumwolle</li><li>Tasche vorne, flache Kordeln</li><li>Rohling aus Pakistan</li><li>{% render 'groessen-tipp', product: product %}</li>
 {%- when 'leicht' -%}<li>Baumwolle, 142 g/m², in melierten Farben mit Polyester</li><li>Seitennähte, Stoff vorgekrumpft</li><li>Rohling aus Nicaragua, Mexiko, Honduras oder den USA</li>
-{%- when 'bio' -%}<li>100 % Bio-Baumwolle, 200 g/m², Stoff zertifiziert nach GOTS und OCS</li><li>Weiter Schnitt mit tiefen Schultern</li><li>Rohling aus Bangladesch</li><li>Nimm eine Nummer grösser als sonst.</li>
-{%- when 'schwer' -%}<li>100 % gekämmte Baumwolle, 280 g/m²</li><li>Weiter, kastiger Schnitt mit tiefen Schultern</li><li>Stoff vorgeschrumpft</li><li>Nimm eine Nummer grösser als sonst.</li>
+{%- when 'bio' -%}<li>100 % Bio-Baumwolle, 200 g/m², Stoff zertifiziert nach GOTS und OCS</li><li>Weiter Schnitt mit tiefen Schultern</li><li>Rohling aus Bangladesch</li><li>{% render 'groessen-tipp', product: product %}</li>
+{%- when 'schwer' -%}<li>100 % gekämmte Baumwolle, 280 g/m²</li><li>Kastiger Schnitt mit tiefen Schultern</li><li>Stoff vorgeschrumpft</li><li>{% render 'groessen-tipp', product: product %}</li>
 {%- when 'rundum' -%}<li>95 % recyceltes Polyester, 5 % Elasthan, 308 g/m²</li><li>Innen angeraut, Kapuze doppelt gefüttert</li><li>Bei der Tasche liegt der Stoff doppelt, dort kann der Druck leicht durchscheinen</li><li>Rohling aus Polen, Mexiko oder China</li>
 {%- when 'beanie' -%}<li>100 % Bio-Baumwolle</li><li>Rohling aus China</li>
 {%- when 'cap' -%}<li>80 % Acryl, 20 % Wolle</li><li>Verstellbar, für 55 bis 60 cm Kopfumfang</li><li>Rohling aus Vietnam oder Bangladesch</li>
-{%- when 'bundle' -%}<li>T-Shirt: 100 % Bio-Baumwolle, 200 g/m², weiter Schnitt</li><li>Cap: 80 % Acryl, 20 % Wolle, für 55 bis 60 cm Kopfumfang</li><li>Nimm das T-Shirt eine Nummer grösser als sonst.</li>
-{%- when 'custom' -%}<li>Die Zeichnung deines Autos mit Hintergrund und Schrift</li><li>Eine Änderungsrunde</li><li>Druck auf dem Rücken, gesticktes Logo von Nippon Nites</li><li>Stickerei am Handgelenk oder Ärmel gegen Aufpreis</li><li>Logos von Automarken darf ich nicht zeichnen. Modellnamen wie Civic Type R gehen.</li>
+{%- when 'bundle' -%}<li>T-Shirt: 100 % Bio-Baumwolle, 200 g/m², weiter Schnitt</li><li>Cap: 80 % Acryl, 20 % Wolle, für 55 bis 60 cm Kopfumfang</li><li>{% render 'groessen-tipp', product: product %}</li>
+{%- when 'custom' -%}<li>Die Zeichnung mit Hintergrund und Schrift</li><li>Eine Änderungsrunde</li><li>Druck auf dem Rücken, gesticktes Logo von Nippon Nites</li><li>Stickerei am Handgelenk oder Ärmel gegen Aufpreis</li><li>Logos von Automarken darf ich nicht zeichnen. Modellnamen wie Civic Type R und dein eigenes Logo gehen.</li>
 {%- when 'duft' -%}<li>Vanilla riecht süss und warm</li><li>Ocean Breeze riecht nach Neuwagen</li><li>Cherry Blossom riecht nach Blüten</li><li>Blue riecht nach Herrenparfüm</li><li>Sandalwood riecht nach Holz</li>
 {%- endcase -%}
-</ul></section>
+</ul></div></details>
 {%- endif -%}

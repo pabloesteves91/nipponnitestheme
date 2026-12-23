@@ -137,6 +137,7 @@
               <label><input type="radio" name="wahl-{{ option.position }}" value="{{ w | escape }}" required{% if werte.size == 1 %} checked{% elsif muss_waehlen == false and w == option.selected_value %} checked{% endif %}><span>{{ w | replace: 'ß', 'ss' }}</span></label>
             {%- endfor -%}
           </div>
+          {%- if ist_groesse -%}<p class="leise wahl__tipp">{% render 'groessen-tipp', product: product %}</p>{%- endif -%}
         </fieldset>
       {%- endfor -%}
       <input type="hidden" name="id" id="variant-id" value="{{ aktuell.id }}">
@@ -173,11 +174,11 @@
 
   <div class="beschrieb">
     {% render 'produkt-text', product: product %}
-    {%- if hat_groesse -%}<section class="text"><h2>Pflege</h2><p>Auf links und kalt waschen. Nicht in den Trockner. Beim Bügeln Druck und Stickerei auslassen.</p></section>{%- endif -%}
-    {%- unless product.gift_card? -%}<section class="text"><h2>Zoll</h2><p>Zoll und Einfuhrgebühren sind im Versandpreis nicht drin. Je nach Land und Wert können sie bei der Lieferung dazukommen.</p></section>{%- endunless -%}
+    {%- if hat_groesse -%}<details class="frage"><summary><h2>Pflege</h2></summary><div><p>Auf links und kalt waschen. Nicht in den Trockner. Beim Bügeln Druck und Stickerei auslassen.</p></div></details>{%- endif -%}
+    {%- unless product.gift_card? -%}<details class="frage"><summary><h2>Zoll</h2></summary><div><p>Zoll und Einfuhrgebühren sind im Versandpreis nicht drin. Je nach Land und Wert können sie bei der Lieferung dazukommen.</p></div></details>{%- endunless -%}
     {%- assign _n = product.metafields.reviews.rating_count.value | default: 0 | plus: 0 -%}
     {%- if _n > 0 -%}
-      <section id="bewertungen"><h2>Bewertungen</h2><div class="jdgm-widget jdgm-review-widget" data-id="{{ product.id }}">{{ product.metafields.judgeme.widget }}</div></section>
+      <details class="frage" id="bewertungen"><summary><h2>Bewertungen ({{ _n }})</h2></summary><div class="jdgm-widget jdgm-review-widget" data-id="{{ product.id }}">{{ product.metafields.judgeme.widget }}</div></details>
     {%- endif -%}
   </div>
 </div>
@@ -197,7 +198,7 @@
   <div class="fenster__kopf"><h2 id="gt">Grössentabelle</h2><button type="button" class="zu" data-zu>Schliessen</button></div>
   <p class="leise">Alle Masse in Zentimetern</p>
   {% render 'groessen-tabelle' %}
-  <p style="margin-top:16px">Unsicher? Nimm eine Nummer grösser als sonst oder frag mich kurz auf <a href="{% render 'whatsapp', text: 'Hallo Fabio, ich bin bei der Grösse unsicher: ' %}" rel="noopener">WhatsApp</a>.</p>
+  <p style="margin-top:16px">{% render 'groessen-tipp', product: product %} Bei Fragen schreib mir auf <a href="{% render 'whatsapp', text: 'Hallo Fabio, ich bin bei der Grösse unsicher: ' %}" rel="noopener">WhatsApp</a>.</p>
 </dialog>
 {%- endif -%}
 

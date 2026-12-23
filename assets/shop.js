@@ -120,6 +120,8 @@
       var i = Math.round(bahn.scrollLeft / bahn.clientWidth);
       klein.forEach(function (b, n) { b.setAttribute('aria-current', n === i); });
     }, { passive: true });
+    var sterne = $('[data-bewertungen]');
+    if (sterne) sterne.addEventListener('click', function () { $('#bewertungen').open = true; });
     var leiste = $('#nn-sticky'), haupt = $('#pdp-add');
     if (leiste) {
       new IntersectionObserver(function (es) {

@@ -1,7 +1,7 @@
 {%- assign s = section.settings -%}
 {%- assign hoodie = all_products['custom-hoodie-t-shirt'] -%}{%- assign shirt = all_products['custom-t-shirt'] -%}
-<div class="breite seitenkopf"><h1>Dein Auto auf Hoodie oder T-Shirt</h1>
-  <p>Du schickst mir Fotos, ich zeichne deinen Wagen von Hand. Gedruckt wird erst, wenn dir die Zeichnung gefällt.</p></div>
+<div class="breite seitenkopf"><h1>Custom Hoodies und <span class="fest">T-Shirts</span></h1>
+  <p>Dein Auto, dein Club oder deine Firma. Du schickst mir, was drauf soll, und ich zeichne es von Hand. Gedruckt wird erst, wenn dir die Zeichnung gefällt.</p></div>
 <div class="breite randlos">{%- if s.foto != blank -%}{{ s.foto | image_url: width: 2400 | image_tag: class: 'gross', widths: '400,800,1200,1800,2400', sizes: '100vw', loading: 'eager', fetchpriority: 'high', alt: 'Kunde in schwarzem Custom Hoodie vor seinem grünen Toyota Corolla' }}{%- endif -%}</div>
 <section class="block breite randlos teilung"><h2>Hoodie oder T-Shirt?</h2>
   <ul class="raster raster--zwei">{% render 'product-card', product: hoodie %}{% render 'product-card', product: shirt %}</ul>
@@ -9,23 +9,28 @@
 <section class="block breite teilung"><h2>So läuft es ab</h2>
   <ol class="schritte">
     <li><div><h3>Du bestellst</h3><p>Hoodie oder T-Shirt, deine Grösse und wenn du willst eine Stickerei am Handgelenk oder Ärmel.</p></div></li>
-    <li><div><h3>Du schickst mir Fotos</h3><p>Ich melde mich per E-Mail. Schick ein scharfes Foto von deinem Auto und schreib dazu, was dir wichtig ist, zum Beispiel Felgen, Hintergrund oder Schrift.</p></div></li>
+    <li><div><h3>Du schickst mir Fotos oder deine Idee</h3><p>Ich melde mich per E-Mail. Schick ein scharfes Foto von deinem Auto, dein Logo oder eine Skizze. Schreib dazu, was dir wichtig ist, zum Beispiel Felgen, Farben oder Schrift.</p></div></li>
     <li><div><h3>Ich zeichne</h3><p>Das dauert ein bis zwei Wochen. Du siehst die Zeichnung, bevor etwas gedruckt wird. Eine Änderungsrunde ist im Preis drin.</p></div></li>
     <li><div><h3>Du sagst Ja, dann wird gedruckt</h3><p>Druck und Versand brauchen noch einmal 10 bis 20 Werktage. Ich verschicke Custom nur in die Schweiz, das kostet CHF {{ settings.versand_custom | times: 100 | round | money_without_currency | replace: '.00', '' }}.</p></div></li>
   </ol>
 </section>
+<section class="block breite teilung"><h2>Auch ohne Auto</h2><div class="text">
+  <p>Ich mache auch Shirts und Hoodies für Vereine, Clubs, Firmen und Teams. Preis und Ablauf sind gleich: Du schickst mir Logo oder Idee, ich zeichne, du gibst es frei.</p>
+  <p>Du brauchst mehrere Stück? Dann mache ich dir ein Angebot.</p>
+  <div class="aktionen"><a class="knopf" href="/pages/contact">Angebot anfragen</a></div>
+</div></section>
 {%- if section.blocks.size > 0 -%}
-<section class="block breite randlos"><div class="titelzeile"><h2>Schon gezeichnet</h2></div>
-  <ul class="raster raster--vier">{%- for block in section.blocks -%}<li class="karte" {{ block.shopify_attributes }}><div class="karte__bild">{%- if block.settings.bild != blank -%}{{ block.settings.bild | image_url: width: 900 | image_tag: widths: '240,360,480,700,900', sizes: '(min-width: 900px) 25vw, 50vw', loading: 'lazy', alt: block.settings.alt }}{%- endif -%}</div><p class="karte__text">{{ block.settings.text }}</p></li>{%- endfor -%}</ul>
+<section class="block"><div class="breite"><div class="titelzeile"><h2>Schon gezeichnet</h2></div></div>
+  <ul class="fotos fotos--stoff" tabindex="0" aria-label="Schon gezeichnet">{%- for block in section.blocks -%}<li {{ block.shopify_attributes }}><figure><div class="karte__bild">{%- if block.settings.bild != blank -%}{{ block.settings.bild | image_url: width: 900 | image_tag: widths: '240,360,480,700,900', sizes: '(min-width: 900px) 320px, 62vw', loading: 'lazy', alt: block.settings.alt | default: block.settings.text }}{%- endif -%}</div>{%- if block.settings.text != blank -%}<figcaption>{{ block.settings.text }}</figcaption>{%- endif -%}</figure></li>{%- endfor -%}</ul>
 </section>
 {%- endif -%}
 <section class="block breite teilung"><h2>Was du vorher wissen solltest</h2><div class="text">
   <p>Ein Custom-Teil kann ich nicht zurücknehmen, weil es sonst niemandem passt. Darum bekommst du die Zeichnung vorher zu sehen. Ist das Teil defekt, melde dich, dann kümmere ich mich darum.</p>
-  <p>Logos von Automarken darf ich nicht zeichnen. Modellnamen wie Civic Type R gehen. Es muss auch kein Japaner sein, ich zeichne jedes Auto.</p>
-  <div class="aktionen"><a class="knopf" href="{% render 'whatsapp', text: 'Hallo Fabio, ich interessiere mich für ein Custom mit meinem Auto: ' %}" rel="noopener">Frag mich auf WhatsApp</a></div>
+  <p>Logos von Automarken darf ich nicht zeichnen. Modellnamen wie Civic Type R und dein eigenes Logo gehen. Es muss auch kein Japaner sein, ich zeichne jedes Auto.</p>
+  <div class="aktionen"><a class="knopf" href="{% render 'whatsapp', text: 'Hallo Fabio, ich interessiere mich für ein Custom: ' %}" rel="noopener">Frag mich auf WhatsApp</a></div>
 </div></section>
 {% schema %}
 { "name": "Custom-Seite", "settings": [ { "type": "image_picker", "id": "foto", "label": "Foto mit Auto" } ],
-  "blocks": [ { "type": "zeichnung", "name": "Beispiel", "settings": [ { "type": "image_picker", "id": "bild", "label": "Bild" }, { "type": "text", "id": "alt", "label": "Bildbeschreibung" }, { "type": "text", "id": "text", "label": "Text" } ] } ],
+  "blocks": [ { "type": "zeichnung", "name": "Bild mit Text", "settings": [ { "type": "image_picker", "id": "bild", "label": "Bild" }, { "type": "text", "id": "alt", "label": "Bildbeschreibung für Google" }, { "type": "text", "id": "text", "label": "Text" } ] } ],
   "presets": [{ "name": "Custom-Seite" }] }
 {% endschema %}
