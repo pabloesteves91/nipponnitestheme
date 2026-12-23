@@ -79,6 +79,7 @@
 {%- assign _f = _f | strip | times: 1.0 -%}
 {%- assign aktuell = product.selected_or_first_available_variant -%}
 {%- assign hat_groesse = false -%}
+{%- capture masse -%}{%- render 'masse', product: product -%}{%- endcapture -%}{%- assign masse = masse | strip -%}
 {%- assign reihenfolge = '2XS,XS,S,M,L,XL,2XL,3XL,4XL,5XL,6XL' | split: ',' -%}
 
 <div class="produkt">
@@ -130,14 +131,14 @@
         <fieldset class="wahl" data-name="{{ label | escape }}"{% if werte.size == 1 %} data-einzel{% endif %}>
           <legend class="nur-vorlesen">{{ label }}</legend>
           <div class="wahl__kopf"><span class="wahl__zeile" aria-hidden="true">{{ label }}{% if werte.size == 1 %}: {{ werte[0] | replace: 'ß', 'ss' | replace: 'Black', 'Schwarz' }}{% endif %}</span>
-            {%- if ist_groesse -%}<button type="button" class="zu" data-oeffne="size-guide-modal">Grössentabelle</button>{%- endif -%}
+            {%- if ist_groesse and masse != blank -%}<button type="button" class="zu" data-oeffne="size-guide-modal">Grössentabelle</button>{%- endif -%}
           </div>
           <div class="wahl__werte{% if werte.size == 1 %} nur-vorlesen{% endif %}">
             {%- for w in werte -%}
               <label><input type="radio" name="wahl-{{ option.position }}" value="{{ w | escape }}" required{% if werte.size == 1 %} checked{% elsif muss_waehlen == false and w == option.selected_value %} checked{% endif %}><span>{{ w | replace: 'ß', 'ss' }}</span></label>
             {%- endfor -%}
           </div>
-          {%- if ist_groesse -%}<p class="leise wahl__tipp">{% render 'groessen-tipp', product: product %}</p>{%- endif -%}
+          {%- if ist_groesse -%}<p class="leise wahl__tipp">{% render 'groessen-tipp', product: product %}</p>{%- if masse != blank -%}<button type="button" class="zu wahl__finder" data-oeffne="finder">Welche Grösse passt mir?</button>{%- else -%}<a class="link" href="{% render 'whatsapp', text: 'Hallo Fabio, ich bin bei der Grösse unsicher: ' %}" rel="noopener">Frag mich zur Grösse auf WhatsApp</a>{%- endif -%}{%- endif -%}
         </fieldset>
       {%- endfor -%}
       <input type="hidden" name="id" id="variant-id" value="{{ aktuell.id }}">
@@ -193,12 +194,31 @@
 </div>
 {%- endif -%}
 
-{%- if hat_groesse -%}
+{%- if hat_groesse and masse != blank -%}
 <dialog id="size-guide-modal" class="fenster" aria-labelledby="gt">
   <div class="fenster__kopf"><h2 id="gt">Grössentabelle</h2><button type="button" class="zu" data-zu>Schliessen</button></div>
-  <p class="leise">Alle Masse in Zentimetern</p>
-  {% render 'groessen-tabelle' %}
+  <p class="leise">In Zentimetern, flach gemessen. Kleine Abweichungen sind möglich.</p>
+  {% render 'groessen-tabelle', masse: masse %}
   <p style="margin-top:16px">{% render 'groessen-tipp', product: product %} Bei Fragen schreib mir auf <a href="{% render 'whatsapp', text: 'Hallo Fabio, ich bin bei der Grösse unsicher: ' %}" rel="noopener">WhatsApp</a>.</p>
+</dialog>
+{%- assign art = 'oversized' -%}
+{%- if product.type == 'Hoodie' -%}{%- assign art = 'hoodie' -%}{%- elsif product.handle == 'alles-eingetragen-1' -%}{%- assign art = 'normal' -%}{%- endif -%}
+{%- capture ding -%}{%- if art == 'hoodie' -%}Hoodie{%- elsif art == 'oversized' -%}Oversized-Shirt{%- else -%}T-Shirt{%- endif -%}{%- endcapture -%}
+<dialog id="finder" class="fenster" aria-labelledby="ft" data-masse="{{ masse }}" data-art="{{ art }}">
+  <div class="fenster__kopf"><h2 id="ft">Welche Grösse passt mir?</h2><button type="button" class="zu" data-zu>Schliessen</button></div>
+  <fieldset class="wahl"><legend class="wahl__zeile">Welche Grösse trägst du sonst bei T-Shirts?</legend>
+    <div class="wahl__werte" style="margin-top:12px">{%- assign ueblich = 'XS,S,M,L,XL,2XL,3XL' | split: ',' -%}{%- for g in ueblich -%}<label><input type="radio" name="ueblich" value="{{ g }}"><span>{{ g }}</span></label>{%- endfor -%}</div>
+  </fieldset>
+  <details class="frage" style="margin-top:16px"><summary>Genauer: mit eigenem {{ ding }} vergleichen</summary>
+    <form class="finder__genau" novalidate>
+      <p>Leg {% if art == 'hoodie' %}einen Hoodie, der{% elsif art == 'oversized' %}ein Oversized-Shirt, das{% else %}ein T-Shirt, das{% endif %} dir gut passt, flach hin. Miss von Achsel zu Achsel.</p>
+      <div class="feld"><label for="f-breite">Breite in cm</label><input id="f-breite" type="text" inputmode="decimal" autocomplete="off" placeholder="z. B. {% if art == 'oversized' %}63{% else %}54{% endif %}"></div>
+      <fieldset class="wahl"><legend class="wahl__zeile">Wie soll es sitzen?</legend><div class="wahl__werte" style="margin-top:12px"><label><input type="radio" name="sitz" value="0" checked><span>Gleich weit</span></label><label><input type="radio" name="sitz" value="4"><span>Etwas weiter</span></label></div></fieldset>
+      <button type="submit" class="knopf">Grösse berechnen</button>
+    </form>
+  </details>
+  <div class="finder__resultat" role="status" hidden><p></p><button type="button" class="knopf" hidden></button></div>
+  <p class="leise" style="margin-top:16px">Noch unsicher? Frag mich auf <a href="{% render 'whatsapp', text: 'Hallo Fabio, ich bin bei der Grösse unsicher: ' %}" rel="noopener">WhatsApp</a>, bevor du bestellst.</p>
 </dialog>
 {%- endif -%}
 

@@ -1,5 +1,6 @@
 {%- comment -%} Einzige Stelle für den Grössen-Tipp. shortcut: neue T-Shirts gelten als oversized, sonst hier als Ausnahme eintragen {%- endcomment -%}
-{%- if product.handle == 'alles-eingetragen-1' or product.handle == 'custom-t-shirt' -%}Wenn du unsicher bist, frag mich vor dem Bestellen.
+{%- if product.handle == 'alles-eingetragen-1' -%}Normal geschnitten. Nimm deine normale Grösse.
+{%- elsif product.handle == 'custom-t-shirt' -%}Wenn du unsicher bist, frag mich vor dem Bestellen.
 {%- elsif product.type == 'T-Shirt' -%}Oversized geschnitten. Nimm deine normale Grösse.
 {%- elsif product.type == 'Bundle' -%}Das T-Shirt ist oversized geschnitten. Nimm deine normale Grösse.
 {%- else -%}Fällt klein aus. Nimm eine Nummer grösser als sonst.

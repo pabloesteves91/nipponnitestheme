@@ -1,0 +1,10 @@
+{%- comment -%} Echte Masse der Hersteller in cm, flach gemessen: Grösse:Breite:Länge:Ärmel. Leer = Masse unbekannt, dann gibt es keine Tabelle und keinen Finder.
+Offen: unleash-the-beast, custom-hoodie-t-shirt, custom-t-shirt {%- endcomment -%}
+{%- case product.handle -%}
+  {%- when 'wheelhead-niko-light', 'wheelhead-niko-premium', 'what-the-drift' -%}XS:58:73:26,S:60:75:27,M:62:77:28,L:64:78:29,XL:66:79:30,2XL:68:80:31
+  {%- when 'konnichiwa-mthrfckrs', 'anti-stock-car-club', 'konnichiwa-mthrfckrs-bundle' -%}S:63:73:24,M:67:75:24.5,L:71:77:25,XL:76:80:25.5,2XL:81:82.5:26
+  {%- when 'passion-is-not-a-crime', 'alles-eingetragen', 'limitless', 'supra-samurai' -%}S:51:68.5,M:53.5:71,L:58.5:73.5,XL:63.5:76,2XL:67.5:78.5
+  {%- when 'nihon-koku-1' -%}S:51:68.5,M:53.5:71,L:58.5:73.5,XL:63.5:76,2XL:67.5:78.5,3XL:71:81.5
+  {%- when 'alles-eingetragen-1' -%}S:45.5:71,M:51:73.5,L:56:76,XL:61:78.5,2XL:66:81.5
+  {%- when 'tokyo-drift-limited-edition' -%}2XS:48:66.5:56.5,XS:50:66.5:56.5,S:52:68:57.5,M:54:69.5:58.5,L:58:71:60,XL:62:72.5:61.5,2XL:66:74:63,3XL:70:75.5:64.5,4XL:74:78.5:65.5,5XL:78:81.5:66.5,6XL:82:84.5:67.5
+{%- endcase -%}

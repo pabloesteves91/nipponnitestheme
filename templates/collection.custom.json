@@ -6,20 +6,28 @@
         "foto": "shopify://shop_images/IMG_0774.jpg"
       },
       "blocks": {
+        "zeichnung_QpcwAh": {
+          "type": "zeichnung",
+          "settings": {
+            "bild": "shopify://shop_images/Mannequin_Image1_2.png",
+            "alt": "Schwarzes Custom T-Shirt mit gezeichnetem Porsche GT3 RS",
+            "text": "Porsche GT3 RS"
+          }
+        },
+        "zeichnung_eKzcJ6": {
+          "type": "zeichnung",
+          "settings": {
+            "bild": "shopify://shop_images/womens-relaxed-t-shirt-white-back-6a622727bb2da.jpg",
+            "alt": "Weisses Custom T-Shirt mit gezeichnetem Honda Civic",
+            "text": "Honda Civic"
+          }
+        },
         "z1": {
           "type": "zeichnung",
           "settings": {
             "bild": "shopify://shop_images/unisex-premium-pullover-hoodie-black-back-6a62280eab028.jpg",
             "alt": "Schwarzer Custom Hoodie mit gezeichnetem grauem Audi RS",
-            "text": "Audi RS"
-          }
-        },
-        "z2": {
-          "type": "zeichnung",
-          "settings": {
-            "bild": "shopify://shop_images/unisex-premium-pullover-hoodie-black-back-6a62286230a37.jpg",
-            "alt": "Schwarzer Custom Hoodie mit gezeichnetem blauem Amerikaner und V8-Schriftzug",
-            "text": "Amerikaner mit V8"
+            "text": "Audi RS7"
           }
         },
         "z3": {
@@ -27,7 +35,7 @@
           "settings": {
             "bild": "shopify://shop_images/unisex-garment-dyed-heavyweight-t-shirt-white-back-6a6226e344a58.jpg",
             "alt": "Weisses Custom T-Shirt mit gezeichnetem Honda Civic Type R",
-            "text": "Civic Type R"
+            "text": "Honda Civic Type R"
           }
         },
         "z4": {
@@ -35,13 +43,14 @@
           "settings": {
             "bild": "shopify://shop_images/unisex-garment-dyed-heavyweight-t-shirt-white-back-6a6227507c492.jpg",
             "alt": "Weisses Custom T-Shirt mit gezeichnetem Toyota Corolla",
-            "text": "Corolla"
+            "text": "Toyota Corolla"
           }
         }
       },
       "block_order": [
+        "zeichnung_QpcwAh",
+        "zeichnung_eKzcJ6",
         "z1",
-        "z2",
         "z3",
         "z4"
       ]

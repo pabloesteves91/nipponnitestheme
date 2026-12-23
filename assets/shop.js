@@ -18,7 +18,34 @@
     var lang = function (d) { return d.toLocaleDateString('de-CH', { day: 'numeric', month: 'long' }); };
     return (a.getMonth() === b.getMonth() ? a.getDate() + '.' : lang(a)) + ' und ' + lang(b);
   }
-  if (typeof module !== 'undefined') { module.exports = { werktagePlus: werktagePlus, spanne: spanne }; return; }
+
+  /* Grössenfinder. masse = "S:51:68.5,M:53.5:71" (Grösse:Breite:Länge), art = hoodie | oversized | normal.
+     e.ueblich = übliche Grösse, oder e.breite = Breite des eigenen Teils in cm und e.mehr = gewünschte Zugabe */
+  var REIHE = ['2XS', 'XS', 'S', 'M', 'L', 'XL', '2XL', '3XL', '4XL', '5XL', '6XL'];
+  function finde(masse, art, e) {
+    var alle = masse.split(',').map(function (z) { var t = z.split(':'); return { g: t[0], b: +t[1], l: +t[2] }; });
+    var kl = alle[0], gr = alle[alle.length - 1], ding = art === 'hoodie' ? 'Der Hoodie' : 'Das Shirt';
+    var cm = function (n) { return String(n).replace('.', ',') + ' cm'; };
+    var gross = function (x) { return ding + ' ist in ' + x.g + ' ' + cm(x.b) + ' breit und ' + cm(x.l) + ' lang'; };
+    if (e.ueblich) {
+      var soll = REIHE[REIHE.indexOf(e.ueblich) + (art === 'hoodie' ? 1 : 0)];
+      var x = alle.filter(function (y) { return y.g === soll; })[0];
+      if (!x) {
+        var rand = REIHE.indexOf(soll) < REIHE.indexOf(kl.g) ? kl : gr;
+        return { g: null, text: 'Du bräuchtest ' + soll + ', die gibt es hier nicht. ' + (rand === kl ? 'Die kleinste Grösse ist ' : 'Die grösste Grösse ist ') + rand.g + ' mit ' + cm(rand.b) + ' Breite.' };
+      }
+      return { g: x.g, text: 'Nimm ' + x.g + '. ' + { hoodie: 'Der Hoodie fällt klein aus, darum eine Nummer grösser als sonst. ', oversized: 'Das Shirt ist extra weit geschnitten, deine normale Grösse reicht. ', normal: 'Das Shirt ist normal geschnitten. ' }[art] + gross(x) + '.' };
+    }
+    if (!(e.breite >= 30)) return { g: null, text: 'Gib die Breite in Zentimetern ein, zum Beispiel 56.' };
+    if (e.breite > 90) return { g: null, text: 'Das klingt nach dem Umfang. Miss nur die Breite von Achsel zu Achsel, flach auf dem Tisch.' };
+    var ziel = e.breite + (e.mehr || 0);
+    if (ziel < kl.b - 3) return { g: null, text: art === 'oversized' ? 'Dein Shirt ist schmaler als unsere kleinste Grösse. Vermutlich ist es normal geschnitten. Nimm hier einfach deine normale Grösse.' : 'Unsere kleinste Grösse ' + kl.g + ' ist ' + cm(kl.b) + ' breit. Das wird weiter, als du es möchtest.' };
+    if (ziel > gr.b + 3) return { g: null, text: 'Unsere grösste Grösse ' + gr.g + ' ist ' + cm(gr.b) + ' breit. Das wird enger, als du es möchtest.' };
+    /* bei Gleichstand die grössere */
+    var n = alle.reduce(function (a, y) { return Math.abs(y.b - ziel) <= Math.abs(a.b - ziel) ? y : a; });
+    return { g: n.g, text: 'Nimm ' + n.g + '. ' + gross(n) + ', deines ist ' + cm(e.breite) + ' breit.' };
+  }
+  if (typeof module !== 'undefined') { module.exports = { werktagePlus: werktagePlus, spanne: spanne, finde: finde }; return; }
   $$('[data-lieferung]').forEach(function (el) {
     var t = el.dataset.lieferung.split(',');
     el.textContent = 'zwischen dem ' + spanne(new Date(), +t[0], +t[1]);
@@ -120,6 +147,27 @@
       var i = Math.round(bahn.scrollLeft / bahn.clientWidth);
       klein.forEach(function (b, n) { b.setAttribute('aria-current', n === i); });
     }, { passive: true });
+    var finder = $('#finder');
+    if (finder) {
+      var res = $('.finder__resultat', finder), nimm = $('button', res);
+      var zeige = function (eingabe) {
+        var r = finde(finder.dataset.masse, finder.dataset.art, eingabe);
+        $('p', res).textContent = r.text; res.hidden = false;
+        nimm.hidden = !r.g; nimm.dataset.g = r.g || ''; nimm.textContent = 'Grösse ' + r.g + ' wählen';
+        res.scrollIntoView({ block: 'nearest' });
+      };
+      finder.addEventListener('change', function (e) { if (e.target.name === 'ueblich') zeige({ ueblich: e.target.value }); });
+      $('form', finder).addEventListener('submit', function (e) {
+        e.preventDefault();
+        $$('[name=ueblich]', finder).forEach(function (i) { i.checked = false; });
+        zeige({ breite: parseFloat($('#f-breite').value.replace(',', '.')), mehr: +$('[name=sitz]:checked', finder).value });
+      });
+      nimm.addEventListener('click', function () {
+        var i = $$('.wahl input', form).filter(function (x) { return x.value === nimm.dataset.g; })[0];
+        finder.close();
+        if (i) { i.checked = true; i.dispatchEvent(new Event('change', { bubbles: true })); i.focus(); }
+      });
+    }
     var sterne = $('[data-bewertungen]');
     if (sterne) sterne.addEventListener('click', function () { $('#bewertungen').open = true; });
     var leiste = $('#nn-sticky'), haupt = $('#pdp-add');
