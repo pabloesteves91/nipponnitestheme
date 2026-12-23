@@ -39,7 +39,7 @@
         "type": "number",
         "id": "versand_schwer",
         "label": "Niko, The Drift, Unleash",
-        "default": 7.7
+        "default": 5.2
       },
       {
         "type": "number",
