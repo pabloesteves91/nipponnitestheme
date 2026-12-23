@@ -75,7 +75,6 @@ a.hinweis:hover{text-decoration:underline}
 .einstieg{padding-top:32px}
 @media (min-width:900px){
   .banner__text{display:none}
-  .banner img{max-height:62vh;object-fit:cover}
   .einstieg{display:flex;align-items:center;justify-content:space-between;gap:32px;padding-top:48px}
   .einstieg .aktionen{margin-top:0;flex:none}
 }
